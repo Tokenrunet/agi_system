@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 Hybrid Analysis - AGI System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .analysis-result {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+        }
+        .finding-card {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .confidence-high { color: #28a745; font-weight: bold; }
+        .confidence-medium { color: #ffc107; font-weight: bold; }
+        .confidence-low { color: #dc3545; font-weight: bold; }
+        .component-tag {
+            background: #6c757d;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis" class="active">🧠 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🧠 Hybrid Analysis Dashboard</h1>
+            <p>Комбинированный анализ с использованием ML и Reasoning</p>
+        </header>
+
+        <!-- Analysis Input -->
+        <div class="panel">
+            <h2>🔍 Ввод данных для анализа</h2>
+            <div class="form-group">
+                <label for="analysisText">Текст для анализа:</label>
+                <textarea id="analysisText" class="form-control" rows="3"
+                         placeholder="Введите текст для гибридного анализа...">Как машинное обучение связано с искусственным интеллектом?</textarea>
+            </div>
+            <div class="form-group">
+                <label for="conceptFilter">Фильтр по концепту (опционально):</label>
+                <input type="text" id="conceptFilter" class="form-control"
+                       placeholder="Введите имя концепта для фильтрации...">
+            </div>
+            <button id="analyzeBtn" class="btn btn-primary" onclick="runHybridAnalysis()">
+                🚀 Запустить гибридный анализ
+            </button>
+            <div id="loading" class="loading" style="display: none;">
+                Анализируем... пожалуйста, подождите
+            </div>
+        </div>
+
+        <!-- Analysis Results -->
+        <div class="panel">
+            <h2>📊 Результаты анализа</h2>
+            <div id="results"></div>
+        </div>
+
+        <!-- System Status -->
+        <div class="panel">
+            <h2>⚙️ Статус системы</h2>
+            <div id="systemStatus" class="loading">Загрузка статуса...</div>
+        </div>
+
+        <!-- Analysis Statistics -->
+        <div class="panel">
+            <h2>📈 Статистика анализа</h2>
+            <div id="analysisStats" class="loading">Загрузка статистики...</div>
+        </div>
+    </div>
+
+    <script>
+        // Load system status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemStatus();
+            loadAnalysisStats();
+        });
+
+        // Load system status
+        async function loadSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            try {
+                const response = await fetch('/api/hybrid/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        statusDiv.innerHTML = `
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number">${data.ml_available ? '✅' : '❌'}</div>
+                                    <div>ML доступен</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">${data.reasoning_available ? '✅' : '❌'}</div>
+                                    <div>Reasoning доступен</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">${(data.high_confidence_threshold * 100).toFixed(0)}%</div>
+                                    <div>Высокая уверенность</div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 15px; color: #6c757d;">
+                                Используемый ML классификатор: ${data.ml_classifier_type || 'None'}
+                            </p>
+                        `;
+                    } else {
+                        statusDiv.innerHTML = `<div class="alert alert-danger">Ошибка загрузки статуса: ${data.error}</div>`;
+                    }
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-danger">HTTP ошибка: ${response.status}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="alert alert-danger">Ошибка соединения: ${error.message}</div>`;
+            }
+        }
+
+        // Load analysis statistics
+        async function loadAnalysisStats() {
+            const statsDiv = document.getElementById('analysisStats');
+            try {
+                // Здесь можно добавить запрос к /api/hybrid/stats если будет реализован
+                statsDiv.innerHTML = `
+                    <div class="alert alert-info">
+                        <h4>📊 Статистика гибридного анализа</h4>
+                        <p>Для просмотра статистики выполните первый анализ</p>
+                    </div>
+                `;
+            } catch (error) {
+                statsDiv.innerHTML = `<div class="alert alert-danger">Ошибка загрузки статистики: ${error.message}</div>`;
+            }
+        }
+
+        // Run hybrid analysis
+        async function runHybridAnalysis() {
+            const text = document.getElementById('analysisText').value.trim();
+            const conceptFilter = document.getElementById('conceptFilter').value.trim();
+
+            if (!text) {
+                alert('Пожалуйста, введите текст для анализа');
+                return;
+            }
+
+            // Disable button and show loading
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const loadingDiv = document.getElementById('loading');
+            const resultsDiv = document.getElementById('results');
+
+            analyzeBtn.disabled = true;
+            loadingDiv.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const requestBody = {
+                    text: text,
+                    concept_filter: conceptFilter
+                };
+
+                const response = await fetch('/api/hybrid/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAnalysisResults(data);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>❌ Анализ не удался</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                // Re-enable button and hide loading
+                analyzeBtn.disabled = false;
+                loadingDiv.style.display = 'none';
+            }
+        }
+
+        // Display analysis results
+        function displayAnalysisResults(data) {
+            const resultsDiv = document.getElementById('results');
+
+            if (!data.success) {
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>❌ Ошибка анализа</h4>
+                        <p>${data.error || 'Произошла неизвестная ошибка'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const result = data.hybrid_analysis || data;
+
+            let html = `
+                <div class="analysis-result">
+                    <h3>📋 Общая информация</h3>
+                    <p><strong>Входной текст:</strong> ${result.input_text || 'Не указан'}</p>
+                    <p><strong>Использованная стратегия:</strong> ${result.strategy_used || 'Не указана'}</p>
+                    <p><strong>Время обработки:</strong> ${(result.processing_time || 0).toFixed(3)} сек</p>
+                    <p><strong>Общая уверенность:</strong> <span class="${getConfidenceClass(result.confidence || 0)}">${(result.confidence * 100 || 0).toFixed(1)}%</span></p>
+                </div>
+            `;
+
+            // Display components used
+            const components = result.analysis_result?.components_used || [];
+            if (components.length > 0) {
+                html += `
+                    <div class="analysis-result">
+                        <h3>🔧 Использованные компоненты</h3>
+                        <p>`;
+                components.forEach(comp => {
+                    html += `<span class="component-tag">${comp}</span>`;
+                });
+                html += `</p></div>`;
+            }
+
+            // Display findings
+            const findings = result.analysis_result?.findings || [];
+            if (findings.length > 0) {
+                html += `
+                    <div class="analysis-result">
+                        <h3>🔍 Найденные связи (${findings.length})</h3>
+                `;
+
+                findings.forEach((finding, index) => {
+                    const confidence = finding.confidence || 0;
+                    const confidenceClass = getConfidenceClass(confidence);
+
+                    html += `
+                        <div class="finding-card">
+                            <p>
+                                <strong>${finding.subject || 'Неизвестно'}</strong>
+                                <span style="color: #6c757d;">${finding.predicate || 'связан с'}</span>
+                                <strong>${finding.object || 'Неизвестно'}</strong>
+                            </p>
+                            <p style="font-size: 0.9em; margin: 5px 0;">
+                                <span>Уверенность: <span class="${confidenceClass}">${(confidence * 100).toFixed(1)}%</span></span>
+                                <span style="margin-left: 15px;">Источник: <code>${finding.source || 'unknown'}</code></span>
+                                <span style="margin-left: 15px;">Тип: <code>${finding.type || 'unknown'}</code></span>
+                            </p>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            }
+
+            // Display evidence
+            const evidence = result.analysis_result?.evidence || [];
+            if (evidence.length > 0) {
+                html += `
+                    <div class="analysis-result">
+                        <h3>📈 Доказательства</h3>
+                        <ul>`;
+                evidence.forEach(ev => {
+                    html += `
+                        <li>
+                            <strong>${ev.source || 'Неизвестно'}:</strong>
+                            уверенность <span class="${getConfidenceClass(ev.confidence || 0)}">${((ev.confidence || 0) * 100).toFixed(1)}%</span>
+                        </li>
+                    `;
+                });
+                html += `</ul></div>`;
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Get CSS class based on confidence level
+        function getConfidenceClass(confidence) {
+            if (confidence >= 0.85) return 'confidence-high';
+            if (confidence >= 0.70) return 'confidence-medium';
+            return 'confidence-low';
+        }
+    </script>
+</body>
+</html>

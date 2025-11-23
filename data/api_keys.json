@@ -1,0 +1,63 @@
+{
+  "keys": {
+    "agi_C_mF9MEluIabYnGlH9bl9cgL7_iXfYD7u4Rfsx30GfE": {
+      "name": "Development Key",
+      "created": "2025-10-31T00:45:30.872667",
+      "last_used": "2025-11-05T21:33:35.058346",
+      "is_active": true,
+      "rate_limit": 1000,
+      "permissions": [
+        "read",
+        "write",
+        "admin"
+      ]
+    },
+    "agi_oBT3Dh96W5YwupB0AdnOirZJdwfnBgJ078YJqJdxZFY": {
+      "name": "test_user",
+      "created": "2025-11-01T00:01:24.597202",
+      "last_used": "2025-11-01T00:03:00.971725",
+      "is_active": true,
+      "rate_limit": 100,
+      "permissions": [
+        "read",
+        "write"
+      ]
+    },
+    "agi_YqJ-f3SlXCdtkxB-u8PtklrPhLkZ6YCfUM2L2YCoaNk": {
+      "name": "test_user",
+      "created": "2025-11-05T14:36:09.235386",
+      "last_used": "2025-11-05T14:36:09.236042",
+      "is_active": true,
+      "rate_limit": 100,
+      "permissions": [
+        "read",
+        "write"
+      ]
+    },
+    "agi_Fg87IebokqF4YodxTBIrZTX7J5ixxLIjwqk4AoeBnHk": {
+      "name": "test_user",
+      "created": "2025-11-05T14:38:50.994326",
+      "last_used": "2025-11-05T14:38:50.994752",
+      "is_active": true,
+      "rate_limit": 100,
+      "permissions": [
+        "read",
+        "write"
+      ]
+    },
+    "agi_6kv0OpDva-ijvYyokrZiftMnabrNEGaQGYf1JnAbVGk": {
+      "name": "Test Key",
+      "created": "2025-11-05T19:46:54.857372",
+      "last_used": "2025-11-05T19:46:54.857886",
+      "is_active": false,
+      "rate_limit": 100,
+      "permissions": [
+        "read"
+      ]
+    }
+  },
+  "metadata": {
+    "created": "2025-10-31T00:45:30.872680",
+    "version": "1.0"
+  }
+}

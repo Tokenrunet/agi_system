@@ -1,0 +1,1497 @@
+{
+  "concepts": [
+    {
+      "name": "AGI",
+      "type": "concept",
+      "description": "Artificial General Intelligence",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Knowledge_Graph",
+      "type": "technology",
+      "description": "Graph-based knowledge representation",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Machine_Learning",
+      "type": "technology",
+      "description": "AI learning algorithms",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Natural_Language_Processing",
+      "type": "technology",
+      "description": "Text understanding and generation",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Deep_Learning",
+      "type": "technology",
+      "description": "Neural network approaches",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "AGI_System",
+      "type": "system",
+      "description": "Our AGI system implementation",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Self_Awareness",
+      "type": "capability",
+      "description": "System self-awareness capability",
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "name": "Reinforcement_Learning",
+      "type": "technology",
+      "description": "",
+      "created": "2025-10-31T00:25:37"
+    },
+    {
+      "name": "Computer_Vision",
+      "type": "technology",
+      "description": "",
+      "created": "2025-10-31T00:25:37"
+    },
+    {
+      "name": "Gradient_Descent",
+      "type": "optimization_method",
+      "description": "",
+      "created": "2025-11-01T00:03:00.972272"
+    },
+    {
+      "name": "Neural_Networks",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-04T19:10:25.734992"
+    },
+    {
+      "name": "Artificial_Intelligence",
+      "type": "concept",
+      "description": "",
+      "created": "2025-11-04T19:10:25.736672"
+    },
+    {
+      "name": "Data_Aggregation",
+      "type": "method",
+      "description": "",
+      "created": "2025-11-04T19:10:25.737793"
+    },
+    {
+      "name": "Auto_Learning",
+      "type": {
+        "type": "technology",
+        "domain": "AI"
+      },
+      "description": "",
+      "created": "2025-11-04T21:55:09.424585"
+    },
+    {
+      "name": "Data_Preprocessing",
+      "type": {
+        "type": "technology",
+        "domain": "AI"
+      },
+      "description": "",
+      "created": "2025-11-04T21:55:09.425898"
+    },
+    {
+      "name": "Model_Training",
+      "type": {
+        "type": "technology",
+        "domain": "AI"
+      },
+      "description": "",
+      "created": "2025-11-04T21:55:09.426798"
+    },
+    {
+      "name": "Image_Recognition",
+      "type": {
+        "type": "technology",
+        "domain": "AI"
+      },
+      "description": "",
+      "created": "2025-11-04T21:55:09.427524"
+    },
+    {
+      "name": "Model_Evaluation",
+      "type": {
+        "type": "technology",
+        "domain": "AI"
+      },
+      "description": "",
+      "created": "2025-11-04T21:55:09.428305"
+    },
+    {
+      "name": "Test_Concept",
+      "type": {
+        "type": "test"
+      },
+      "description": "",
+      "created": "2025-11-05T14:25:13.982950"
+    },
+    {
+      "name": "Test_A",
+      "type": {
+        "type": "test"
+      },
+      "description": "",
+      "created": "2025-11-05T14:25:15.011116"
+    },
+    {
+      "name": "Test_B",
+      "type": {
+        "type": "test"
+      },
+      "description": "",
+      "created": "2025-11-05T14:25:15.012007"
+    },
+    {
+      "name": "Test_C",
+      "type": {
+        "type": "test"
+      },
+      "description": "",
+      "created": "2025-11-05T14:25:15.012825"
+    },
+    {
+      "name": "Рекуррентные_нейронные_сети",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-11T00:40:26.539280"
+    },
+    {
+      "name": "Трансформеры",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-11T00:40:26.549155"
+    },
+    {
+      "name": "Генеративно-состязательные_сети",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-11T00:40:26.556249"
+    },
+    {
+      "name": "Нейронные Сети",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-13T12:13:36.126607"
+    },
+    {
+      "name": "Алгоритмы Машинного Обучения",
+      "type": "technology",
+      "description": "",
+      "created": "2025-11-13T12:13:36.129102"
+    },
+    {
+      "name": "Vision_Transformers",
+      "type": "neural_architecture",
+      "description": "",
+      "created": "2025-11-14T01:48:12.427365"
+    },
+    {
+      "name": "Next_Generation_Transformers",
+      "type": "neural_architecture",
+      "description": "",
+      "created": "2025-11-14T01:57:49.987254"
+    },
+    {
+      "name": "Hybrid_Multimodal_Transformers",
+      "type": "neural_architecture",
+      "description": "",
+      "created": "2025-11-14T02:05:47.066577"
+    },
+    {
+      "name": "Technical_Specification_HMT",
+      "type": "technical_documentation",
+      "description": "",
+      "created": "2025-11-14T02:16:17.398326"
+    },
+    {
+      "name": "Technical_Architecture_HMT",
+      "type": "technical_specification",
+      "description": "",
+      "created": "2025-11-14T02:25:39.665978"
+    },
+    {
+      "name": "Patent_Application_HMT",
+      "type": "legal_document",
+      "description": "",
+      "created": "2025-11-14T03:00:28.690128"
+    },
+    {
+      "name": "Patent_Claims_HMT",
+      "type": "legal_claims",
+      "description": "",
+      "created": "2025-11-14T03:03:32.486959"
+    },
+    {
+      "name": "Patent_Abstract_HMT",
+      "type": "legal_abstract",
+      "description": "",
+      "created": "2025-11-14T03:04:05.830125"
+    },
+    {
+      "name": "Attention_Mechanism",
+      "type": "algorithm",
+      "description": "",
+      "created": "2025-11-14T14:33:48.980104"
+    },
+    {
+      "name": "Algorithms",
+      "type": "related_concept",
+      "description": "",
+      "created": "2025-11-14T20:49:00.702882"
+    },
+    {
+      "name": "Computer_Science",
+      "type": "related_concept",
+      "description": "",
+      "created": "2025-11-14T20:49:02.719274"
+    },
+    {
+      "name": "Software",
+      "type": "related_concept",
+      "description": "",
+      "created": "2025-11-14T20:49:18.740208"
+    },
+    {
+      "name": "Statistics",
+      "type": "related_concept",
+      "description": "",
+      "created": "2025-11-14T21:39:15.165310"
+    },
+    {
+      "name": "Mathematics",
+      "type": "related_concept",
+      "description": "",
+      "created": "2025-11-14T21:41:36.458058"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "AGI_System",
+      "target": "Knowledge_Graph",
+      "type": "uses",
+      "weight": 0.9,
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Machine_Learning",
+      "type": "uses",
+      "weight": 0.8,
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Deep_Learning",
+      "type": "includes",
+      "weight": 0.7,
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Machine_Learning",
+      "type": "part_of",
+      "weight": 0.6,
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "source": "Self_Awareness",
+      "target": "AGI_System",
+      "type": "capability_of",
+      "weight": 0.5,
+      "created": "2024-10-30T22:13:00"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Self_Awareness",
+      "type": "has_capability",
+      "weight": 1.0,
+      "created": "2025-10-30T22:42:09.987834"
+    },
+    {
+      "source": "AGI",
+      "target": "Machine_Learning",
+      "type": "uses",
+      "weight": 0.7,
+      "created": "2025-10-31T00:08:47.908131"
+    },
+    {
+      "source": "AGI",
+      "target": "Deep_Learning",
+      "type": "uses",
+      "weight": 0.7,
+      "created": "2025-10-31T00:08:47.909762"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Deep_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-10-31T00:11:43.172932"
+    },
+    {
+      "source": "AGI",
+      "target": "Natural_Language_Processing",
+      "type": "uses",
+      "weight": 0.7,
+      "created": "2025-10-31T00:13:58.721764"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "includes",
+      "weight": 1.0,
+      "created": "2025-10-31T00:35:05.602129"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Machine_Learning",
+      "type": "part_of",
+      "weight": 1.0,
+      "created": "2025-10-31T00:37:22.065641"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-10-31T02:04:37.340897"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "transitive_has_part",
+      "weight": 0.8,
+      "created": "2025-10-31T03:25:22.249270"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Reinforcement_Learning",
+      "type": "transitive_has_part",
+      "weight": 0.8,
+      "created": "2025-10-31T03:25:22.250303"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Machine_Learning",
+      "type": "transitive_has_part",
+      "weight": 0.8,
+      "created": "2025-10-31T03:25:22.251189"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Knowledge_Graph",
+      "type": "transitive_depends_on",
+      "weight": 0.63,
+      "created": "2025-10-31T03:25:22.251989"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_transitive_has_part",
+      "weight": 0.6400000000000001,
+      "created": "2025-10-31T03:25:39.529023"
+    },
+    {
+      "source": "Knowledge_Graph",
+      "target": "Reinforcement_Learning",
+      "type": "precedes",
+      "weight": 0.7,
+      "created": "2025-11-04T21:56:11.437116"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Computer_Vision",
+      "type": "happens_before",
+      "weight": 0.8,
+      "created": "2025-11-04T21:56:11.438372"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "AGI_System",
+      "type": "occurs_before",
+      "weight": 0.6,
+      "created": "2025-11-04T21:56:11.439293"
+    },
+    {
+      "source": "Knowledge_Graph",
+      "target": "AGI_System",
+      "type": "enables",
+      "weight": 0.9,
+      "created": "2025-11-04T21:56:11.440219"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Deep_Learning",
+      "type": "precedes",
+      "weight": 0.9,
+      "created": "2025-11-04T22:01:06.586703"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Computer_Vision",
+      "type": "enables",
+      "weight": 0.8,
+      "created": "2025-11-04T22:01:06.588426"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "AGI_System",
+      "type": "contributes_to",
+      "weight": 0.7,
+      "created": "2025-11-04T22:01:06.589523"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "AGI_System",
+      "type": "essential_for",
+      "weight": 0.8,
+      "created": "2025-11-04T22:01:06.590518"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Self_Awareness",
+      "type": "supports",
+      "weight": 0.6,
+      "created": "2025-11-04T22:01:06.591684"
+    },
+    {
+      "source": "Knowledge_Graph",
+      "target": "AGI_System",
+      "type": "foundation_of",
+      "weight": 0.9,
+      "created": "2025-11-04T22:01:06.592817"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Test_Concept",
+      "type": "test_relation",
+      "weight": 0.8,
+      "created": "2025-11-05T14:25:13.984745"
+    },
+    {
+      "source": "Test_A",
+      "target": "Test_B",
+      "type": "test_relation",
+      "weight": 0.9,
+      "created": "2025-11-05T14:25:15.013941"
+    },
+    {
+      "source": "Test_B",
+      "target": "Test_C",
+      "type": "test_relation",
+      "weight": 0.8,
+      "created": "2025-11-05T14:25:15.014953"
+    },
+    {
+      "source": "Test_A",
+      "target": "Test_C",
+      "type": "inferred_test_relation",
+      "weight": 0.6400000000000001,
+      "created": "2025-11-05T15:04:34.753480"
+    },
+    {
+      "source": "Нейронные Сети",
+      "target": "Алгоритмы Машинного Обучения",
+      "type": "uses",
+      "weight": 0.28335564003933417,
+      "created": "2025-11-13T12:13:36.130261"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Computer_Vision",
+      "type": "applies_to",
+      "weight": 0.85,
+      "created": "2025-11-13T22:39:12.889635"
+    },
+    {
+      "source": "Vision_Transformers",
+      "target": "Computer_Vision",
+      "type": "revolutionized",
+      "weight": 0.95,
+      "created": "2025-11-14T01:49:32.445831"
+    },
+    {
+      "source": "Next_Generation_Transformers",
+      "target": "Vision_Transformers",
+      "type": "evolves_from",
+      "weight": 0.85,
+      "created": "2025-11-14T01:58:08.691583"
+    },
+    {
+      "source": "Hybrid_Multimodal_Transformers",
+      "target": "Next_Generation_Transformers",
+      "type": "extends",
+      "weight": 0.9,
+      "created": "2025-11-14T02:06:20.356730"
+    },
+    {
+      "source": "Technical_Specification_HMT",
+      "target": "Hybrid_Multimodal_Transformers",
+      "type": "specifies",
+      "weight": 0.95,
+      "created": "2025-11-14T02:16:41.542423"
+    },
+    {
+      "source": "Technical_Architecture_HMT",
+      "target": "Hybrid_Multimodal_Transformers",
+      "type": "describes",
+      "weight": 0.95,
+      "created": "2025-11-14T02:25:58.353650"
+    },
+    {
+      "source": "Patent_Application_HMT",
+      "target": "Technical_Architecture_HMT",
+      "type": "based_on",
+      "weight": 0.95,
+      "created": "2025-11-14T03:01:44.560909"
+    },
+    {
+      "source": "Patent_Application_HMT",
+      "target": "Hybrid_Multimodal_Transformers",
+      "type": "protects",
+      "weight": 0.9,
+      "created": "2025-11-14T03:01:59.312921"
+    },
+    {
+      "source": "Patent_Claims_HMT",
+      "target": "Patent_Application_HMT",
+      "type": "part_of",
+      "weight": 0.9,
+      "created": "2025-11-14T03:03:46.210761"
+    },
+    {
+      "source": "Patent_Abstract_HMT",
+      "target": "Patent_Application_HMT",
+      "type": "summarizes",
+      "weight": 0.85,
+      "created": "2025-11-14T03:04:21.793424"
+    },
+    {
+      "source": "Patent_Claims_HMT",
+      "target": "Patent_Application_HMT",
+      "type": "transitive_has_part",
+      "weight": 0.7200000000000001,
+      "created": "2025-11-14T03:05:12.707512"
+    },
+    {
+      "source": "Vision_Transformers",
+      "target": "Attention_Mechanism",
+      "type": "uses",
+      "weight": 0.9,
+      "created": "2025-11-14T14:34:17.380437"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:00.697082"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:00.699473"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Neural_Networks",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:00.701105"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Algorithms",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:00.704384"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:02.711912"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Natural_Language_Processing",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:02.713966"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Computer_Science",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:02.720687"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Neural_Networks",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:04.718924"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Deep_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:04.722374"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:10.727247"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:10.729159"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Computer_Vision",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:12.723390"
+    },
+    {
+      "source": "Gradient_Descent",
+      "target": "Algorithms",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:14.725808"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:16.755991"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:16.759279"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Neural_Networks",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:16.761022"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:18.738293"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Software",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:18.742899"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Computer_Science",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:18.746062"
+    },
+    {
+      "source": "Image_Recognition",
+      "target": "Computer_Vision",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:49:28.769094"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Algorithms",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:57:03.090002"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Computer_Science",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:57:03.092086"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Computer_Science",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:57:05.102780"
+    },
+    {
+      "source": "Software",
+      "target": "Software",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T20:57:07.112715"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Statistics",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T21:39:15.167629"
+    },
+    {
+      "source": "Image_Recognition",
+      "target": "Statistics",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T21:39:46.844422"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Mathematics",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-14T21:41:36.459856"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.499304"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Machine_Learning",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.503294"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Natural_Language_Processing",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.505972"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Natural_Language_Processing",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.512864"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Deep_Learning",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.516313"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.519402"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Gradient_Descent",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.524525"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Neural_Networks",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.528912"
+    },
+    {
+      "source": "Software",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.535044"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.537105"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Image_Recognition",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.539699"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Algorithms",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.543374"
+    },
+    {
+      "source": "Statistics",
+      "target": "Computer_Vision",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.549280"
+    },
+    {
+      "source": "Statistics",
+      "target": "Image_Recognition",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.552690"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Algorithms",
+      "type": "related_to",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.554905"
+    },
+    {
+      "source": "Vision_Transformers",
+      "target": "Attention_Mechanism",
+      "type": "transitive_depends_on",
+      "weight": 0.63,
+      "created": "2025-11-18T15:05:10.563064"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.266733"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Deep_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.269787"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.271504"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.273388"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.275150"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.277702"
+    },
+    {
+      "source": "Deep_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.279601"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.283226"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Software",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.285396"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.287237"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.289166"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.295131"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Mathematics",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.297982"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Gradient_Descent",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.299877"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.302081"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Software",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.304058"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.306155"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.308647"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.310597"
+    },
+    {
+      "source": "Natural_Language_Processing",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.314867"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Deep_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.319527"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.321633"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.323713"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.325853"
+    },
+    {
+      "source": "Reinforcement_Learning",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.327936"
+    },
+    {
+      "source": "Gradient_Descent",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.330144"
+    },
+    {
+      "source": "Gradient_Descent",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.332374"
+    },
+    {
+      "source": "Gradient_Descent",
+      "target": "Mathematics",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.334340"
+    },
+    {
+      "source": "Gradient_Descent",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.336394"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Deep_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.339269"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.341384"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.344166"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.346319"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.348600"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Software",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.352432"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.354929"
+    },
+    {
+      "source": "Neural_Networks",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.358057"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Software",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.360400"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.362672"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.364953"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.367297"
+    },
+    {
+      "source": "Image_Recognition",
+      "target": "Computer_Vision",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.370022"
+    },
+    {
+      "source": "Image_Recognition",
+      "target": "Statistics",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.372442"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.374690"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.377102"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.379524"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Image_Recognition",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.381889"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Deep_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.385902"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.388512"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.390886"
+    },
+    {
+      "source": "Artificial_Intelligence",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.394375"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Deep_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.397902"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.400212"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.403592"
+    },
+    {
+      "source": "Algorithms",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.405987"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.410922"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.413563"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.418468"
+    },
+    {
+      "source": "Software",
+      "target": "Artificial_Intelligence",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.424167"
+    },
+    {
+      "source": "Software",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.426729"
+    },
+    {
+      "source": "Software",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.429678"
+    },
+    {
+      "source": "Software",
+      "target": "Natural_Language_Processing",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.432338"
+    },
+    {
+      "source": "Software",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.434833"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Software",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.438622"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.441468"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Neural_Networks",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.445494"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Statistics",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.448171"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.450771"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Mathematics",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.453796"
+    },
+    {
+      "source": "Computer_Science",
+      "target": "Gradient_Descent",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.457810"
+    },
+    {
+      "source": "Statistics",
+      "target": "Computer_Vision",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.460743"
+    },
+    {
+      "source": "Statistics",
+      "target": "Image_Recognition",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.464254"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Algorithms",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.468481"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Computer_Science",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.471139"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Machine_Learning",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.473866"
+    },
+    {
+      "source": "Mathematics",
+      "target": "Gradient_Descent",
+      "type": "inferred_related_to",
+      "weight": 0.504,
+      "created": "2025-11-18T20:30:57.476735"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Deep_Learning",
+      "type": "transitive_has_part",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.521611"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Deep_Learning",
+      "type": "transitive_has_part",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.525880"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Machine_Learning",
+      "type": "transitive_depends_on",
+      "weight": 0.5599999999999999,
+      "created": "2025-11-18T20:30:57.534799"
+    },
+    {
+      "source": "AGI_System",
+      "target": "Knowledge_Graph",
+      "type": "inferred",
+      "weight": 0.9,
+      "created": "2025-11-19T15:47:06.923803"
+    },
+    {
+      "source": "Self_Awareness",
+      "target": "AGI_System",
+      "type": "inferred",
+      "weight": 0.75,
+      "created": "2025-11-19T15:47:06.928177"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "inferred",
+      "weight": 0.85,
+      "created": "2025-11-19T15:47:06.930942"
+    },
+    {
+      "source": "Machine_Learning",
+      "target": "Reinforcement_Learning",
+      "type": "hierarchical_analysis",
+      "weight": 1.0,
+      "created": "2025-11-19T16:00:45.216492"
+    },
+    {
+      "source": "Computer_Vision",
+      "target": "Machine_Learning",
+      "type": "hierarchical_analysis",
+      "weight": 1.0,
+      "created": "2025-11-19T16:00:45.219999"
+    },
+    {
+      "source": "Patent_Claims_HMT",
+      "target": "Patent_Application_HMT",
+      "type": "hierarchical_analysis",
+      "weight": 0.9,
+      "created": "2025-11-19T16:00:45.223130"
+    },
+    {
+      "source": "AGI",
+      "target": "Artificial_Intelligence",
+      "type": "related_to",
+      "weight": 0.7,
+      "created": "2025-11-19T19:15:28.178154"
+    }
+  ],
+  "metadata": {
+    "created": "2024-10-30T22:13:00",
+    "version": "2.0"
+  }
+}

@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🤖 AGI System - ML Analysis Test</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .correction-fields {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .correction-field {
+            margin: 10px 0;
+        }
+
+        .correction-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .correction-field input,
+        .correction-field select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .correction-field input:focus,
+        .correction-field select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .full-correction-toggle {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+
+        .full-correction-toggle:hover {
+            background: #e67e22;
+        }
+
+        .debug-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Навигация -->
+<nav class="navigation">
+    <a href="/advanced-agi">🧠 Advanced AGI</a>
+    <a href="/">Граф знаний</a>
+    <a href="/reasoning">Reasoning Engine</a>
+    <a href="/ml-test" class="active">ML тестирование</a>
+    <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+    <a href="/planning">🎯 Планирование</a>
+</nav>
+
+        <header>
+            <h1>🤖 Тестирование машинного обучения</h1>
+            <p>Анализ, обратная связь и мониторинг качества ML модели</p>
+        </header>
+
+        <!-- ML Анализ -->
+        <div class="panel">
+            <h2>🔍 ML Анализ текста</h2>
+            <div class="form-group">
+                <label for="textInput">Введите текст для анализа:</label>
+                <textarea id="textInput"
+                    placeholder="Пример: 'искусственный интеллект включает машинное обучение'"></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+                <button onclick="analyzeWithML()">🤖 Анализировать с ML</button>
+                <button onclick="analyzeHybrid()">🤝 Гибридный анализ</button>
+                <button onclick="clearResults()" class="secondary">🗑️ Очистить результаты</button>
+            </div>
+            <div id="loading" class="loading" style="display: none;">Анализируем... пожалуйста, подождите</div>
+            <div id="results"></div>
+        </div>
+
+        <!-- Обратная связь -->
+        <div class="panel">
+            <h2>💡 Система обратной связи</h2>
+
+            <div id="feedbackSection" class="result-card warning" style="display: none; border-left-color: #f39c12;">
+                <h3>Оцените ML предсказание:</h3>
+                <div id="feedbackPrediction"></div>
+
+                <!-- ПОЛНОЕ ИСПРАВЛЕНИЕ -->
+                <button class="full-correction-toggle" onclick="toggleFullCorrection()">
+                    🛠️ Переключить полное исправление
+                </button>
+
+                <div id="fullCorrectionFields" class="correction-fields" style="display: none;">
+                    <h4>Полное исправление:</h4>
+
+                    <div class="correction-field">
+                        <label for="correctedSubject">Subject (подлежащее):</label>
+                        <input type="text" id="correctedSubject" placeholder="например: трансформеры">
+                    </div>
+
+                    <div class="correction-field">
+                        <label for="correctedRelation">Relation (отношение):</label>
+                        <input type="text" id="correctedRelation" placeholder="например: revolutionized">
+                    </div>
+
+                    <div class="correction-field">
+                        <label for="correctedObject">Object (дополнение):</label>
+                        <input type="text" id="correctedObject" placeholder="например: nlp">
+                    </div>
+
+                    <div class="correction-field">
+                        <label for="correctedType">Тип отношения:</label>
+                        <select id="correctedType">
+                            <option value="использует">использует (uses)</option>
+                            <option value="включает">включает (includes)</option>
+                            <option value="является_части">является части (is_a)</option>
+                            <option value="является частью">является частью (part_of)</option>
+                            <option value="часть">часть (part_of)</option>
+                            <option value="входит в">входит в (part_of)</option>
+                            <option value="связано_с">связано с (related_to)</option>
+                            <option value="связан с">связан с (related_to)</option>
+                            <option value="вызывает">вызывает (caused_by)</option>
+                            <option value="приводит к">приводит к (caused_by)</option>
+                            <option value="revolutionized">revolutionized (caused_by)</option>
+                            <option value="основано_на">основано на (based_on)</option>
+                            <option value="применяет">применяет (applies)</option>
+                            <option value="объединяет">объединяет (combines)</option>
+                            <option value="создает">создает (creates)</option>
+                            <option value="улучшает">улучшает (improves)</option>
+                            <option value="расширяет">расширяет (expands)</option>
+                            <option value="требует">требует (requires)</option>
+                            <option value="оптимизирует">оптимизирует (optimizes)</option>
+                            <option value="обрабатывает">обрабатывает (processes)</option>
+                            <option value="эволюционирует">эволюционирует (evolves)</option>
+                            <option value="адаптирует">адаптирует (adapts)</option>
+                            <option value="защищает">защищает (protects)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- СТАНДАРТНЫЕ ОПЦИИ -->
+                <div id="standardOptions" style="margin: 20px 0;">
+                    <div class="form-group">
+                        <label for="correctionType"><strong>Правильный тип отношения (если неверно):</strong></label>
+                        <select id="correctionType"
+                            style="width: 100%; padding: 12px; border-radius: 6px; border: 2px solid #e9ecef;">
+                            <option value="использует">использует (uses)</option>
+                            <option value="включает">включает (includes)</option>
+                            <option value="является_части">является части (is_a)</option>
+                            <option value="является частью">является частью (part_of)</option>
+                            <option value="часть">часть (part_of)</option>
+                            <option value="входит в">входит в (part_of)</option>
+                            <option value="связано_с">связано с (related_to)</option>
+                            <option value="связан с">связан с (related_to)</option>
+                            <option value="вызывает">вызывает (caused_by)</option>
+                            <option value="приводит к">приводит к (caused_by)</option>
+                            <option value="revolutionized">revolutionized (caused_by)</option>
+                            <option value="основано_на">основано на (based_on)</option>
+                            <option value="применяет">применяет (applies)</option>
+                            <option value="объединяет">объединяет (combines)</option>
+                            <option value="создает">создает (creates)</option>
+                            <option value="улучшает">улучшает (improves)</option>
+                            <option value="расширяет">расширяет (expands)</option>
+                            <option value="требует">требует (requires)</option>
+                            <option value="оптимизирует">оптимизирует (optimizes)</option>
+                            <option value="обрабатывает">обрабатывает (processes)</option>
+                            <option value="эволюционирует">эволюционирует (evolves)</option>
+                            <option value="адаптирует">адаптирует (adapts)</option>
+                            <option value="защищает">защищает (protects)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button onclick="submitFeedback()" class="success">📤 Отправить обратную связь</button>
+                    <button onclick="cancelFeedback()" class="secondary">❌ Отмена</button>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+                <button onclick="getFeedbackStats()">📊 Статистика обратной связи</button>
+                <button onclick="enhanceTraining()" class="warning">🚀 Улучшить обучение</button>
+                <button onclick="retrainModel()" class="danger">🎓 Переобучить модель</button>
+            </div>
+
+            <div id="feedbackStats"></div>
+        </div>
+
+        <!-- Статус ML -->
+        <div class="panel">
+            <h2>📈 Статус ML модели</h2>
+            <button onclick="getMLStatus()">🔄 Обновить статус</button>
+            <div id="statusLoading" class="loading" style="display: none;">Загружаем статус...</div>
+            <div id="status"></div>
+        </div>
+
+        <!-- Качество модели -->
+        <div class="panel">
+            <h2>🔬 Мониторинг качества</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+                <button onclick="evaluateModel()">🧪 Оценить качество модели</button>
+                <button onclick="getQualityReport()">📊 Получить полный отчет</button>
+            </div>
+            <div id="qualityLoading" class="loading" style="display: none;">Оцениваем качество...</div>
+            <div id="qualityResults"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentMLResult = null;
+        let currentFeedback = null;
+        let currentText = '';
+        let fullCorrectionMode = false;
+
+        // Маппинг русских типов в английские
+        const TYPE_MAPPING = {
+            'использует': 'uses',
+            'включает': 'includes',
+            'является_части': 'is_a',
+            'является частью': 'part_of',
+            'часть': 'part_of',
+            'входит в': 'part_of',
+            'связано_с': 'related_to',
+            'связан с': 'related_to',
+            'вызывает': 'caused_by',
+            'приводит к': 'caused_by',
+            'revolutionized': 'caused_by',
+            'основано_на': 'based_on',
+            'применяет': 'applies',
+            'объединяет': 'combines',
+            'создает': 'creates',
+            'улучшает': 'improves',
+            'расширяет': 'expands',
+            'требует': 'requires',
+            'оптимизирует': 'optimizes',
+            'обрабатывает': 'processes',
+            'эволюционирует': 'evolves',
+            'адаптирует': 'adapts',
+            'защищает': 'protects'
+        };
+
+        // Активные тесты для проверки ML
+        const testSentences = [
+            "искусственный интеллект включает машинное обучение",
+            "нейронные сети используют алгоритмы глубокого обучения",
+            "машинное обучение применяет статистические методы",
+            "компьютерное зрение обрабатывает визуальные данные",
+            "естественный язык понимается через NLP технологии",
+            "трансформеры revolutionized nlp"
+        ];
+
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', function () {
+            getMLStatus();
+            // Заполняем поле ввода одним из тестовых примеров
+            document.getElementById('textInput').value = testSentences[0];
+        });
+
+        // Основной ML анализ
+        async function analyzeWithML() {
+            const text = document.getElementById('textInput').value.trim();
+            if (!text) return alert('Введите текст для анализа');
+
+            // Показываем загрузку
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('feedbackSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/analyze_with_ml', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const result = await response.json();
+                console.log("📥 Получен результат ML анализа:", result);
+                displayMLResults(result);
+                currentText = text;
+
+            } catch (error) {
+                console.error('ML Error:', error);
+                displayError('Ошибка ML анализа: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Гибридный анализ (ML + Reasoning)
+        async function analyzeHybrid() {
+            const text = document.getElementById('textInput').value.trim();
+            if (!text) return alert('Введите текст для анализа');
+
+            // Показываем загрузку
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('feedbackSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/hybrid/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const result = await response.json();
+                console.log("📥 Получен результат гибридного анализа:", result);
+                displayHybridResults(result);
+                currentText = text;
+
+            } catch (error) {
+                console.error('Hybrid Error:', error);
+                displayError('Ошибка гибридного анализа: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Отображение результатов ML анализа
+        function displayMLResults(result) {
+            const resultsDiv = document.getElementById('results');
+
+            if (!result.success) {
+                displayError('Ошибка ML анализа: ' + (result.error || 'Неизвестная ошибка'));
+                return;
+            }
+
+            console.log("📊 Отображение ML результатов:", result);
+
+            let html = `
+                <div class="result-card success">
+                    <h3>📊 Результаты ML анализа</h3>
+                    <p><strong>Обработанный текст:</strong> "${result.text_processed || currentText}"</p>
+                    <p><strong>ML доступен:</strong> ${result.ml_enabled ? '✅ Да' : '❌ Нет'}</p>
+                    ${result.model_trained !== undefined ? `<p><strong>Модель обучена:</strong> ${result.model_trained ? '✅ Да' : '❌ Нет'}</p>` : ''}
+            `;
+
+            // ИЗВЛЕКАЕМ ML результаты корректно
+            let mlResults = [];
+
+            // Поддержка разных форматов ответа
+            if (result.ml_results) {
+                if (Array.isArray(result.ml_results)) {
+                    mlResults = result.ml_results;
+                } else if (result.ml_results.predictions) {
+                    mlResults = result.ml_results.predictions;
+                } else {
+                    mlResults = [result.ml_results];
+                }
+            } else if (result.analysis) {
+                // Старый формат
+                if (result.analysis.ml_results) {
+                    if (Array.isArray(result.analysis.ml_results)) {
+                        mlResults = result.analysis.ml_results;
+                    } else if (result.analysis.ml_results.predictions) {
+                        mlResults = result.analysis.ml_results.predictions;
+                    } else {
+                        mlResults = [result.analysis.ml_results];
+                    }
+                } else if (result.analysis.analysis) {
+                    mlResults = [result.analysis.analysis];
+                } else {
+                    mlResults = [result.analysis];
+                }
+            }
+
+            console.log("📋 ML Results для отображения:", mlResults);
+
+            if (mlResults && mlResults.length > 0) {
+                html += `<p><strong>Найдено предсказаний:</strong> ${mlResults.length}</p>`;
+
+                mlResults.forEach((prediction, index) => {
+                    // ПРАВИЛЬНОЕ ИЗВЛЕЧЕНИЕ ПОЛЕЙ
+                    const subject = prediction.subject || prediction.source || 'Неизвестно';
+                    const object = prediction.object || prediction.target || 'Неизвестно';
+                    const relation = prediction.relation || prediction.type || '→';
+                    const type = prediction.relationship_type || prediction.type || 'Неизвестно';
+                    const confidence = prediction.confidence || prediction.weight || 0;
+                    const modelTrained = prediction.model_trained;
+                    const source = prediction.source;
+
+                    const confidencePercent = (confidence * 100).toFixed(1);
+                    const confidenceClass = confidence > 0.7 ? 'success' :
+                        confidence > 0.4 ? 'warning' : 'error';
+
+                    html += `
+                        <div class="result-card ${confidenceClass}" style="margin: 20px 0;">
+                            <h4>🔮 Предсказание ${index + 1}:</h4>
+                            <p><strong>${subject}</strong>
+                               <span style="color: #7f8c8d; margin: 0 10px;">${relation}</span>
+                               <strong>${object}</strong></p>
+                            <p><strong>Тип отношения:</strong> ${type}</p>
+                            <p><strong>Уверенность:</strong> ${confidencePercent}%</p>
+
+                            <div class="progress-container">
+                                <div class="progress-bar ${confidenceClass}" style="width: ${confidencePercent}%"></div>
+                            </div>
+
+                            ${source ? `<p><strong>Источник:</strong> ${source}</p>` : ''}
+                            ${modelTrained !== undefined ? `<p><strong>Модель обучена:</strong> ${modelTrained ? '✅ Да' : '❌ Нет'}</p>` : ''}
+
+                            <!-- РАБОТАЮЩИЕ КНОПКИ ОБРАТНОЙ СВЯЗИ -->
+                            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="success" onclick="prepareFeedback(${index}, true, 'ml')">✅ Верно</button>
+                                <button class="danger" onclick="prepareFeedback(${index}, false, 'ml')">❌ Неверно</button>
+                            </div>
+
+                            <div class="debug-info">
+                                Debug: subject="${subject}", object="${object}", relation="${relation}", type="${type}"
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += '<p>ℹ️ ML предсказания не найдены</p>';
+            }
+
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+            currentMLResult = result;
+        }
+
+        // Отображение результатов гибридного анализа
+        function displayHybridResults(result) {
+            const resultsDiv = document.getElementById('results');
+
+            if (!result.success) {
+                displayError('Ошибка гибридного анализа: ' + (result.error || 'Неизвестная ошибка'));
+                return;
+            }
+
+            const hybridData = result.hybrid_analysis || result;
+
+            let html = `
+                <div class="result-card info">
+                    <h3>🤝 Результаты гибридного анализа</h3>
+                    <p><strong>Обработанный текст:</strong> "${hybridData.text_analysis?.text || currentText}"</p>
+            `;
+
+            // ML компоненты
+            const mlResults = hybridData.ml_results;
+            if (mlResults && mlResults.available) {
+                html += '<h4>🤖 ML анализ:</h4>';
+                const confidence = (mlResults.confidence * 100).toFixed(1);
+                html += `<p><strong>Уровень уверенности:</strong> ${confidence}%</p>`;
+                html += `<p><strong>Сообщение:</strong> ${mlResults.message || 'Нет сообщения'}</p>`;
+
+                const predictions = mlResults.predictions || [];
+                if (predictions.length > 0) {
+                    predictions.forEach((prediction, index) => {
+                        const predConfidence = (prediction.confidence * 100).toFixed(1);
+                        html += `
+                            <div class="result-card" style="margin: 15px 0; border-left-color: #3498db;">
+                                <h5>ML предсказание ${index + 1}:</h5>
+                                <p><strong>${prediction.subject}</strong> → <strong>${prediction.object}</strong></p>
+                                <p><strong>Тип:</strong> ${prediction.relationship_type} | <strong>Уверенность:</strong> ${predConfidence}%</p>
+                                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                    <button class="success" onclick="prepareFeedback(${index}, true, 'hybrid', 'ml')">✅ Верно</button>
+                                    <button class="danger" onclick="prepareFeedback(${index}, false, 'hybrid', 'ml')">❌ Неверно</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Reasoning компоненты
+            const reasoningResults = hybridData.reasoning_results;
+            if (reasoningResults) {
+                let totalRelations = 0;
+                for (const [category, relations] of Object.entries(reasoningResults)) {
+                    if (Array.isArray(relations)) {
+                        totalRelations += relations.length;
+                    }
+                }
+
+                if (totalRelations > 0) {
+                    html += `<h4>🧠 Reasoning анализ (${totalRelations} отношений):</h4>`;
+
+                    for (const [category, relations] of Object.entries(reasoningResults)) {
+                        if (Array.isArray(relations) && relations.length > 0) {
+                            const categoryName = category.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                            html += `<h5>${categoryName} (${relations.length}):</h5>`;
+
+                            relations.slice(0, 3).forEach((relation, index) => {
+                                const weight = (relation.weight * 100).toFixed(1);
+                                html += `
+                                    <div class="result-card" style="margin: 10px 0; border-left-color: #2c3e50;">
+                                        <p><strong>Reasoning вывод ${index + 1}:</strong></p>
+                                        <p><strong>${relation.source}</strong> → <strong>${relation.target}</strong></p>
+                                        <p><strong>Тип:</strong> ${relation.type} | <strong>Вес:</strong> ${weight}%</p>
+                                        ${relation.reasoning_type ? `<p><strong>Тип вывода:</strong> ${relation.reasoning_type}</p>` : ''}
+                                    </div>
+                                `;
+                            });
+
+                            if (relations.length > 3) {
+                                html += `<p style="color: #7f8c8d; text-align: center;"><em>+ ещё ${relations.length - 3} отношений</em></p>`;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Результаты применения
+            const applicationResults = hybridData.application_results;
+            if (applicationResults) {
+                html += '<h4>⚡ Результаты применения:</h4>';
+                html += `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" style="color: #27ae60;">${applicationResults.applied || 0}</div>
+                            <div>Применено</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" style="color: #f39c12;">${applicationResults.skipped || 0}</div>
+                            <div>Пропущено</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${applicationResults.total_considered || 0}</div>
+                            <div>Всего рассмотрено</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        // НОВАЯ ФУНКЦИЯ: Переключение режима полного исправления
+        function toggleFullCorrection() {
+            fullCorrectionMode = !fullCorrectionMode;
+            const fullFields = document.getElementById('fullCorrectionFields');
+            const standardOptions = document.getElementById('standardOptions');
+
+            if (fullCorrectionMode) {
+                fullFields.style.display = 'block';
+                standardOptions.style.display = 'none';
+                // Заполняем поля текущими значениями (если есть)
+                if (currentFeedback && currentFeedback.prediction) {
+                    const pred = currentFeedback.prediction;
+                    document.getElementById('correctedSubject').value = pred.subject || pred.source || '';
+                    document.getElementById('correctedRelation').value = pred.relation || pred.type || '';
+                    document.getElementById('correctedObject').value = pred.object || pred.target || '';
+                    document.getElementById('correctedType').value = pred.relationship_type || pred.type || 'связано_с';
+                }
+            } else {
+                fullFields.style.display = 'none';
+                standardOptions.style.display = 'block';
+            }
+        }
+
+        // УЛУЧШЕННАЯ ФУНКЦИЯ: Подготовка обратной связи
+        function prepareFeedback(predictionIndex, isCorrect, analysisType = 'ml', component = 'ml') {
+            console.log("📝 Подготовка обратной связи:", { predictionIndex, isCorrect, analysisType, component });
+
+            let prediction = null;
+            let textForFeedback = currentText;
+
+            if (analysisType === 'ml' && currentMLResult) {
+                // ИЗВЛЕКАЕМ ПРЕДСКАЗАНИЕ КОРРЕКТНО
+                let mlResults = [];
+
+                // Поддержка разных форматов
+                if (currentMLResult.ml_results) {
+                    if (Array.isArray(currentMLResult.ml_results)) {
+                        mlResults = currentMLResult.ml_results;
+                    } else if (currentMLResult.ml_results.predictions) {
+                        mlResults = currentMLResult.ml_results.predictions;
+                    } else {
+                        mlResults = [currentMLResult.ml_results];
+                    }
+                } else if (currentMLResult.analysis) {
+                    if (currentMLResult.analysis.ml_results) {
+                        if (Array.isArray(currentMLResult.analysis.ml_results)) {
+                            mlResults = currentMLResult.analysis.ml_results;
+                        } else if (currentMLResult.analysis.ml_results.predictions) {
+                            mlResults = currentMLResult.analysis.ml_results.predictions;
+                        } else {
+                            mlResults = [currentMLResult.analysis.ml_results];
+                        }
+                    } else if (currentMLResult.analysis.analysis) {
+                        mlResults = [currentMLResult.analysis.analysis];
+                    } else {
+                        mlResults = [currentMLResult.analysis];
+                    }
+                }
+
+                console.log("📋 ML Results для обратной связи:", mlResults);
+
+                if (mlResults.length > predictionIndex) {
+                    prediction = mlResults[predictionIndex];
+                } else if (mlResults.length > 0) {
+                    prediction = mlResults[0]; // fallback
+                    console.log("⚠️ Используем первое предсказание как fallback");
+                }
+            }
+
+            if (!prediction) {
+                console.error("❌ Не удалось извлечь предсказание");
+                alert('Ошибка: предсказание не найдено в результатах');
+                return;
+            }
+
+            console.log("✅ Найдено предсказание для обратной связи:", prediction);
+
+            // Отображаем информацию о предсказании
+            const feedbackPrediction = document.getElementById('feedbackPrediction');
+
+            // ПРАВИЛЬНОЕ ИЗВЛЕЧЕНИЕ ПОЛЕЙ ДЛЯ ОТОБРАЖЕНИЯ
+            const subject = prediction.subject || prediction.source || 'Неизвестно';
+            const object = prediction.object || prediction.target || 'Неизвестно';
+            const type = prediction.relationship_type || prediction.type || 'Неизвестно';
+            const confidence = (prediction.confidence || prediction.weight || 0) * 100;
+
+            feedbackPrediction.innerHTML = `
+                <div style="background: white; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                    <p><strong>Предсказание:</strong> ${subject} → ${object}</p>
+                    <p><strong>Тип отношения:</strong> ${type}</p>
+                    <p><strong>Уверенность:</strong> ${confidence.toFixed(1)}%</p>
+                    <p><strong>Оценка:</strong> ${isCorrect ? '✅ Верно' : '❌ Неверно'}</p>
+                    ${prediction.source ? `<p><strong>Источник:</strong> ${prediction.source}</p>` : ''}
+                </div>
+            `;
+
+            // Сбрасываем режим полного исправления
+            fullCorrectionMode = false;
+            document.getElementById('fullCorrectionFields').style.display = 'none';
+            document.getElementById('standardOptions').style.display = 'block';
+
+            // Заполняем стандартное поле коррекции
+            const correctionTypeSelect = document.getElementById('correctionType');
+            if (correctionTypeSelect) {
+                correctionTypeSelect.value = 'связано_с'; // дефолтное значение
+            }
+
+            document.getElementById('feedbackSection').style.display = 'block';
+
+            // Сохраняем данные для отправки
+            currentFeedback = {
+                predictionIndex: predictionIndex,
+                isCorrect: isCorrect,
+                analysisType: analysisType,
+                component: component,
+                prediction: prediction,
+                text: textForFeedback
+            };
+
+            console.log("💾 Сохранены данные обратной связи:", currentFeedback);
+        }
+
+        // Оптимизированная функция обратной связи
+        function submitFeedback() {
+            if (!currentFeedback) {
+                alert('Нет данных для отправки обратной связи');
+                return;
+            }
+
+            if (!currentFeedback.text) {
+                alert('Текст для обратной связи не найден');
+                return;
+            }
+
+            // ВАЛИДАЦИЯ ДАННЫХ ПЕРЕД ОТПРАВКОЙ
+            const feedbackData = {
+                prediction_index: Math.max(0, currentFeedback.predictionIndex || 0),
+                is_correct: Boolean(currentFeedback.isCorrect),
+                text: String(currentFeedback.text || '').trim(),
+                analysis_type: String(currentFeedback.analysisType || 'ml').trim()
+            };
+
+            // Если предсказание неверно, добавляем исправление
+            if (!currentFeedback.isCorrect) {
+                if (fullCorrectionMode) {
+                    // ПОЛНОЕ ИСПРАВЛЕНИЕ С ВАЛИДАЦИЕЙ
+                    const correctedSubject = document.getElementById('correctedSubject').value.trim();
+                    const correctedRelation = document.getElementById('correctedRelation').value.trim();
+                    const correctedObject = document.getElementById('correctedObject').value.trim();
+                    const correctedType = document.getElementById('correctedType').value;
+
+                    // Проверка заполненности обязательных полей
+                    if (!correctedSubject || !correctedRelation || !correctedObject) {
+                        alert('⚠️ Пожалуйста, заполните все поля для полного исправления');
+                        return;
+                    }
+
+                    // КОНВЕРТИРУЕМ РУССКИЙ ТИП В АНГЛИЙСКИЙ
+                    const englishType = TYPE_MAPPING[correctedType] || correctedType;
+
+                    feedbackData.user_correction = {
+                        subject: correctedSubject,
+                        relation: correctedRelation,
+                        object: correctedObject,
+                        relationship_type: englishType,
+                        type: "full_correction"
+                    };
+                } else {
+                    // СТАНДАРТНОЕ ИСПРАВЛЕНИЕ (только тип отношения)
+                    const correctionType = document.getElementById('correctionType');
+                    if (correctionType && correctionType.value) {
+                        // КОНВЕРТИРУЕМ РУССКИЙ ТИП В АНГЛИЙСКИЙ
+                        const selectedType = correctionType.value;
+                        const englishType = TYPE_MAPPING[selectedType] || selectedType;
+                        feedbackData.user_correction = {
+                            relationship_type: englishType,
+                            type: "simple_type_correction"
+                        };
+                    } else {
+                        feedbackData.user_correction = {
+                            relationship_type: "related_to",
+                            type: "simple_type_correction"
+                        };
+                    }
+                }
+            }
+
+            console.log("📤 Отправка обратной связи:", feedbackData);
+
+            // ОТПРАВКА С ОБРАБОТКОЙ ОШИБОК
+            fetch('/api/ml/feedback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify(feedbackData)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! статус: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    console.log("📥 Ответ по обратной связи:", result);
+                    if (result.success) {
+                        showNotification('✅ Обратная связь успешно отправлена!', 'success');
+                        document.getElementById('feedbackSection').style.display = 'none';
+                        currentFeedback = null;
+                        fullCorrectionMode = false;
+                        // Обновляем статистику
+                        setTimeout(getFeedbackStats, 1000);
+                    } else {
+                        showNotification(`❌ Ошибка отправки обратной связи: ${result.error || result.message || 'Неизвестная ошибка'}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Feedback Error:', error);
+                    showNotification(`❌ Ошибка при отправке обратной связи: ${error.message}`, 'error');
+                });
+        }
+
+        // УЛУЧШЕННАЯ ФУНКЦИЯ ОТОБРАЖЕНИЯ УВЕДОМЛЕНИЙ
+        function showNotification(message, type = 'info') {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+        <div class="notification-content">
+            <span class="notification-message">${message}</span>
+            <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+        </div>
+    `;
+
+            // Добавляем стили для уведомления
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+            .notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 10000;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+            }
+            .notification.success { background: #d4edda; border-left: 4px solid #28a745; color: #155724; }
+            .notification.error { background: #f8d7da; border-left: 4px solid #dc3545; color: #721c24; }
+            .notification.info { background: #d1ecf1; border-left: 4px solid #17a2b8; color: #0c5460; }
+            .notification-content { display: flex; justify-content: space-between; align-items: center; }
+            .notification-message { flex: 1; margin-right: 10px; }
+            .notification-close { background: none; border: none; font-size: 20px; cursor: pointer; padding: 0; }
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+                document.head.appendChild(style);
+            }
+
+            // Добавляем уведомление на страницу
+            document.body.appendChild(notification);
+
+            // Автоматическое удаление через 5 секунд
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Отмена обратной связи
+        function cancelFeedback() {
+            document.getElementById('feedbackSection').style.display = 'none';
+            currentFeedback = null;
+            fullCorrectionMode = false;
+        }
+
+        // Получение статистики обратной связи
+        async function getFeedbackStats() {
+            const statsDiv = document.getElementById('feedbackStats');
+            statsDiv.innerHTML = '<div class="loading">Загружаем статистику...</div>';
+
+            try {
+                const response = await fetch('/api/ml/feedback/stats');
+                const stats = await response.json();
+
+                if (stats.success) {
+                    const s = stats.statistics || {};
+                    statsDiv.innerHTML = `
+                        <div class="result-card info">
+                            <h3>📊 Статистика обратной связи</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number">${s.total_feedbacks || s.total_feedback || 0}</div>
+                                    <div>Всего отзывов</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #27ae60;">${s.positive_feedbacks || s.correct_feedback || 0}</div>
+                                    <div>Правильных</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #e74c3c;">${s.negative_feedbacks || s.incorrect_feedback || 0}</div>
+                                    <div>Неправильных</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #3498db;">${s.total_feedbacks > 0 ? ((s.positive_feedbacks || s.correct_feedback || 0) / s.total_feedbacks * 100).toFixed(1) : 0}%</div>
+                                    <div>Точность</div>
+                                </div>
+                            </div>
+                            ${s.last_updated || s.last_feedback ? `<p><strong>Последний отзыв:</strong> ${new Date(s.last_updated || s.last_feedback).toLocaleString()}</p>` : ''}
+                        </div>
+                    `;
+                } else {
+                    statsDiv.innerHTML = `<div class="result-card error">Ошибка: ${stats.error || 'Не удалось получить статистику'}</div>`;
+                }
+
+            } catch (error) {
+                console.error('Stats Error:', error);
+                statsDiv.innerHTML = `<div class="result-card error">Ошибка загрузки статистики: ${error.message}</div>`;
+            }
+        }
+
+        // Переобучение модели
+        async function retrainModel() {
+            if (!confirm('Переобучить модель на основе собранной обратной связи?\nЭто может занять несколько секунд.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/ml/retrain', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('🎓 Модель успешно переобучена!\n' + (result.message || ''));
+                    getMLStatus(); // Обновляем статус
+                    getFeedbackStats(); // Обновляем статистику
+                } else {
+                    alert('❌ Ошибка переобучения:\n' + (result.error || result.message || 'Неизвестная ошибка'));
+                }
+
+            } catch (error) {
+                console.error('Retrain Error:', error);
+                alert('Ошибка переобучения: ' + error.message);
+            }
+        }
+
+        // Улучшение обучения
+        async function enhanceTraining() {
+            if (!confirm('Усилить тренировочные данные и переобучить модель?\nЭто может занять несколько секунд.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/ml/enhance_training', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('🚀 Тренировочные данные усилены и модель переобучена!\n' + (result.message || ''));
+                    getMLStatus(); // Обновляем статус
+                    getFeedbackStats(); // Обновляем статистику
+                } else {
+                    alert('❌ Ошибка усиления:\n' + (result.error || result.message || 'Неизвестная ошибка'));
+                }
+
+            } catch (error) {
+                console.error('Enhance Error:', error);
+                alert('Ошибка усиления обучения: ' + error.message);
+            }
+        }
+
+        // Получение статуса ML
+        async function getMLStatus() {
+            const statusDiv = document.getElementById('status');
+            document.getElementById('statusLoading').style.display = 'block';
+            statusDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/ml/status');
+                const status = await response.json();
+
+                if (status.success) {
+                    statusDiv.innerHTML = `
+                        <div class="result-card success">
+                            <h3>📈 Статус ML модели</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number">${status.model_trained ? '✅' : '❌'}</div>
+                                    <div>Модель обучена</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">${status.relation_types ? status.relation_types.length : 0}</div>
+                                    <div>Типов отношений</div>
+                                </div>
+                            </div>
+
+                            ${status.test_prediction ? `
+                                <div class="result-card" style="margin: 20px 0;">
+                                    <h4>🧪 Тестовое предсказание:</h4>
+                                    <p><strong>Тип:</strong> ${status.test_prediction.relation_type || status.test_prediction.type || 'unknown'}</p>
+                                    <p><strong>Уверенность:</strong> ${(status.test_prediction.confidence * 100).toFixed(1)}%</p>
+                                    <div class="progress-container">
+                                        <div class="progress-bar" style="width: ${(status.test_prediction.confidence * 100)}%"></div>
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${status.relation_types && status.relation_types.length > 0 ? `
+                                <div style="margin: 20px 0;">
+                                    <h4>Поддерживаемые типы отношений:</h4>
+                                    <ul class="enhanced-list">
+                                        ${status.relation_types.map(type => `<li>${type}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `<div class="result-card error">Ошибка: ${status.error || 'Не удалось получить статус'}</div>`;
+                }
+
+            } catch (error) {
+                console.error('Status Error:', error);
+                statusDiv.innerHTML = `<div class="result-card error">Ошибка загрузки статуса: ${error.message}</div>`;
+            } finally {
+                document.getElementById('statusLoading').style.display = 'none';
+            }
+        }
+
+        // Оценка качества модели
+        async function evaluateModel() {
+            const qualityDiv = document.getElementById('qualityResults');
+            document.getElementById('qualityLoading').style.display = 'block';
+            qualityDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/ml/evaluate', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const accuracyPercent = (result.accuracy * 100).toFixed(1);
+                    qualityDiv.innerHTML = `
+                        <div class="result-card success">
+                            <h3>🧪 Оценка качества модели</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #3498db;">${accuracyPercent}%</div>
+                                    <div>Точность</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">${result.report?.total_predictions || 0}</div>
+                                    <div>Всего тестов</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #27ae60;">${result.report?.correct_predictions || 0}</div>
+                                    <div>Правильных</div>
+                                </div>
+                            </div>
+                            ${result.report?.accuracy_trend ? `<p><strong>Тренд:</strong> ${result.report.accuracy_trend}</p>` : ''}
+                        </div>
+                    `;
+                } else {
+                    qualityDiv.innerHTML = `
+                        <div class="result-card error">
+                            <h3>❌ Ошибка оценки качества</h3>
+                            <p><strong>Сообщение:</strong> ${result.error || 'Не удалось оценить качество'}</p>
+                            <p style="margin-top: 15px;"><strong>Рекомендации:</strong></p>
+                            <ul>
+                                <li>Проверьте доступность Quality Analyzer</li>
+                                <li>Убедитесь, что ML модель обучена</li>
+                                <li>Перезагрузите страницу</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+
+            } catch (error) {
+                console.error('Evaluation Error:', error);
+                qualityDiv.innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ Ошибка оценки качества</h3>
+                        <p><strong>Ошибка:</strong> ${error.message}</p>
+                        <p style="margin-top: 15px;"><strong>Возможные причины:</strong></p>
+                        <ul>
+                            <li>Сервер недоступен</li>
+                            <li>Quality Analyzer не инициализирован</li>
+                            <li>Проблемы с ML моделью</li>
+                        </ul>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('qualityLoading').style.display = 'none';
+            }
+        }
+
+        // Получение полного отчета о качестве
+        async function getQualityReport() {
+            const qualityDiv = document.getElementById('qualityResults');
+            document.getElementById('qualityLoading').style.display = 'block';
+            qualityDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/ml/quality');
+                const result = await response.json();
+
+                if (result.success) {
+                    const report = result.quality_report || {};
+                    const overallAccuracy = (report.overall_accuracy * 100).toFixed(1);
+                    const recentAccuracy = (report.recent_accuracy * 100).toFixed(1);
+
+                    qualityDiv.innerHTML = `
+                        <div class="result-card info">
+                            <h3>📊 Полный отчет о качестве</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #3498db;">${overallAccuracy}%</div>
+                                    <div>Общая точность</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #f39c12;">${recentAccuracy}%</div>
+                                    <div>Недавняя точность</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">${report.total_predictions || 0}</div>
+                                    <div>Всего предсказаний</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" style="color: #27ae60;">${report.correct_predictions || 0}</div>
+                                    <div>Правильных</div>
+                                </div>
+                            </div>
+
+                            ${report.accuracy_trend ? `<p><strong>Тренд точности:</strong> ${report.accuracy_trend}</p>` : ''}
+                            ${report.last_evaluation ? `<p><strong>Последняя оценка:</strong> ${new Date(report.last_evaluation).toLocaleString()}</p>` : ''}
+
+                            <div style="margin: 25px 0;">
+                                <h4>Подробнее:</h4>
+                                <ul class="enhanced-list">
+                                    <li>Неправильных предсказаний: ${report.incorrect_predictions || 0}</li>
+                                    <li>Нуждается в улучшении: ${report.needs_improvement ? '✅ Да' : '❌ Нет'}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // ПОКАЗЫВАЕМ ПОДРОБНУЮ ОШИБКУ
+                    qualityDiv.innerHTML = `
+                        <div class="result-card error">
+                            <h3>❌ Ошибка отчета о качестве</h3>
+                            <p><strong>Сообщение:</strong> ${result.error || 'Не удалось получить отчет'}</p>
+                            <p style="margin-top: 15px;"><strong>Рекомендации:</strong></p>
+                            <ul>
+                                <li>Проверьте доступность Quality Analyzer</li>
+                                <li>Убедитесь, что ML модель обучена</li>
+                                <li>Перезагрузите страницу</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+
+            } catch (error) {
+                console.error('Quality Report Error:', error);
+                qualityDiv.innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ Ошибка получения отчета</h3>
+                        <p><strong>Ошибка:</strong> ${error.message}</p>
+                        <p style="margin-top: 15px;"><strong>Возможные причины:</strong></p>
+                        <ul>
+                            <li>Сервер недоступен</li>
+                            <li>Quality Analyzer не инициализирован</li>
+                            <li>Проблемы с ML моделью</li>
+                        </ul>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('qualityLoading').style.display = 'none';
+            }
+        }
+
+        // Очистка результатов
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('feedbackSection').style.display = 'none';
+            currentFeedback = null;
+            currentMLResult = null;
+            currentText = '';
+            document.getElementById('textInput').value = '';
+            fullCorrectionMode = false;
+        }
+
+        // Отображение ошибки
+        function displayError(message) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div class="result-card error">
+                    <h3>❌ Ошибка</h3>
+                    <p>${message}</p>
+                    <p style="font-size: 0.9em; margin-top: 15px;">Проверьте консоль разработчика (F12) для деталей</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

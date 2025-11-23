@@ -1,0 +1,53 @@
+{
+  "interactions": [
+    {
+      "timestamp": "2025-11-19T22:10:36.455014",
+      "query": "искусственный интеллект включает машинное обучение",
+      "response": "ML analysis completed",
+      "analysis_result": {
+        "text_processed": "искусственный интеллект включает машинное обучение",
+        "analysis": {
+          "subject": "искусственный",
+          "object": "обучение",
+          "relation": "opposite_of",
+          "confidence": 0.612,
+          "explanation": "Базовое предсказание для 'искусственный интеллект включает машинное обучение'",
+          "model_trained": true,
+          "source": "real_ml_model",
+          "confidence_boost": 0.1
+        },
+        "ml_results": [
+          {
+            "subject": "искусственный",
+            "object": "обучение",
+            "relation": "opposite_of",
+            "confidence": 0.612,
+            "explanation": "Базовое предсказание для 'искусственный интеллект включает машинное обучение'",
+            "model_trained": true,
+            "source": "real_ml_model",
+            "confidence_boost": 0.1
+          }
+        ],
+        "ml_enabled": true,
+        "model_trained": true,
+        "confidence": 0.612,
+        "analysis_method": "unknown",
+        "success": true,
+        "timestamp": "2025-11-19T22:10:36.454824",
+        "processing_stats": {
+          "total_analyses": 1,
+          "successful_predictions": 1,
+          "failed_predictions": 0,
+          "feedback_submitted": 1,
+          "last_analysis": "2025-11-19T22:10:36.454726"
+        }
+      }
+    }
+  ],
+  "stats": {
+    "relationships_auto_created": 0,
+    "patterns_learned": 0,
+    "interactions_processed": 1
+  },
+  "last_updated": "2025-11-19T22:10:36.455244"
+}

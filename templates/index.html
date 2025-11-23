@@ -1,0 +1,55 @@
+<!-- templates/index.html (исправленная версия) -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>AGI Integrator Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="panel header">
+            <h1>AGI Integrator Dashboard</h1>
+        </div>
+
+        <div class="panel">
+            <h3>Команды</h3>
+            <div class="command-buttons">
+                <button class="cmd-btn" onclick="sendCommand('Список файлов')">Список файлов</button>
+                <button class="cmd-btn" onclick="sendCommand('Анализ проекта')">Анализ проекта</button>
+                <button class="cmd-btn" onclick="sendCommand('Статус системы')">Статус системы</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Структура проекта</h3>
+            <div id="file-list-container" class="file-list-container">
+                Нажмите "Список файлов" для отображения структуры проекта
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Чат</h3>
+            <div id="chat-container" class="chat-container"></div>
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Введите команду или вопрос...">
+                <button id="send-button">Отправить</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Редактор файлов</h3>
+            <div class="file-controls">
+                <input type="text" id="file-path-input" placeholder="Путь к файлу (например, api/server.py)">
+                <button class="cmd-btn" onclick="readFile()">Прочитай</button>
+                <button class="cmd-btn" onclick="saveFile()">Сохрани</button>
+            </div>
+            <div id="file-content-container" class="file-content-container">
+                Содержимое файла появится здесь после чтения
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

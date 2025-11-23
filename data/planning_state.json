@@ -1,0 +1,20 @@
+{
+  "active_goals": [],
+  "completed_goals": [],
+  "failed_goals": [],
+  "available_resources": {
+    "computation": 64,
+    "memory": 33,
+    "time_units": 100,
+    "last_update": 1763839612.666004,
+    "real_system_metrics": {
+      "cpu_usage": 4.9,
+      "memory_usage": 62.8,
+      "uptime_seconds": 0.30952906608581543,
+      "timestamp": "2025-11-22T21:11:08.357106"
+    }
+  },
+  "planning_history": [],
+  "execution_history": [],
+  "last_updated": "2025-11-22T22:26:52.666019"
+}

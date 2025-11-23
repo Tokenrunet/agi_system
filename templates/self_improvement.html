@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Self-Improvement Systems - AGI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .improvement-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #e83e8c;
+        }
+
+        .improvement-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .improvement-card.success {
+            border-left: 4px solid #28a745;
+        }
+
+        .improvement-card.warning {
+            border-left: 4px solid #ffc107;
+        }
+
+        .improvement-card.error {
+            border-left: 4px solid #dc3545;
+        }
+
+        .improvement-card.info {
+            border-left: 4px solid #17a2b8;
+        }
+
+        .cycle-item {
+            background: #fff5f5;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .pattern-item {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #e83e8c;
+        }
+
+        .progress-indicator {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e83e8c;
+            transition: width 0.5s ease;
+        }
+
+        .confidence-high {
+            background: #28a745;
+        }
+
+        .confidence-medium {
+            background: #ffc107;
+        }
+
+        .confidence-low {
+            background: #dc3545;
+        }
+
+        .recommendation-item {
+            background: #f0f8ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🧠 Self-Improvement Systems</h1>
+            <p>Advanced autonomous system optimization and meta-learning</p>
+        </header>
+
+        <!-- System Status -->
+        <div class="improvement-section">
+            <h2>📊 Self-Improvement System Status</h2>
+            <div id="systemStatus" class="loading">Loading system status...</div>
+        </div>
+
+        <!-- Optimization Controls -->
+        <div class="improvement-section">
+            <h2>⚙️ Autonomous Optimization</h2>
+            <div class="form-group">
+                <label for="optimizationCycles">Number of Optimization Cycles:</label>
+                <input type="number" id="optimizationCycles" min="1" max="10" value="3"
+                    style="width: 100px; padding: 5px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <button onclick="runAutonomousOptimization()" style="background: #e83e8c; color: white;">
+                🚀 Run Autonomous Optimization
+            </button>
+            <button onclick="triggerMetaLearning()" style="background: #6f42c1; color: white;">
+                🔮 Trigger Meta-Learning Analysis
+            </button>
+            <button onclick="loadSystemStatus()" style="background: #17a2b8; color: white;">
+                🔄 Refresh Status
+            </button>
+            <div id="optimizationLoading" class="loading" style="display: none;">Running optimization...</div>
+        </div>
+
+        <!-- Optimization Results -->
+        <div class="improvement-section">
+            <h2>📈 Optimization Results</h2>
+            <div id="optimizationResults"></div>
+        </div>
+
+        <!-- Meta-Learning Analysis -->
+        <div class="improvement-section">
+            <h2>🔮 Meta-Learning Analysis</h2>
+            <button onclick="analyzeMetaLearning()">🔍 Analyze Learning Patterns</button>
+            <div id="metaLearningResults"></div>
+        </div>
+
+        <!-- Learning History -->
+        <div class="improvement-section">
+            <h2>📚 Learning History</h2>
+            <button onclick="loadLearningHistory()">📖 Load Learning History</button>
+            <div id="learningHistory"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSystemStatus();
+        });
+
+        // Load system status
+        async function loadSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            try {
+                const response = await fetch('/api/self-improvement/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySystemStatus(data);
+                } else {
+                    statusDiv.innerHTML = `<div class="improvement-card error">Error loading status: ${response.status}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="improvement-card error">Connection error: ${error.message}</div>`;
+            }
+        }
+
+        // Display system status
+        function displaySystemStatus(data) {
+            const statusDiv = document.getElementById('systemStatus');
+
+            statusDiv.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${data.status === 'enabled' ? '✅' : '❌'}</div>
+                        <div>System Status</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.learning_cycles || 0}</div>
+                        <div>Learning Cycles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.improvement_history_size || 0}</div>
+                        <div>History Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${(data.current_learning_rate * 100).toFixed(1)}%</div>
+                        <div>Learning Rate</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Current Configuration:</strong>
+                    <div style="margin-top: 10px;">
+                        <span style="background: #e9ecef; padding: 5px 10px; border-radius: 15px; margin: 2px;">
+                            Learning Rate: ${(data.current_learning_rate || 0.1).toFixed(3)}
+                        </span>
+                        <span style="background: #e9ecef; padding: 5px 10px; border-radius: 15px; margin: 2px;">
+                            Threshold: ${(data.performance_threshold || 0.8).toFixed(2)}
+                        </span>
+                        <span style="background: #e9ecef; padding: 5px 10px; border-radius: 15px; margin: 2px;">
+                            Cycles: ${data.optimization_cycles || 5}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Run autonomous optimization
+        async function runAutonomousOptimization() {
+            const cycles = parseInt(document.getElementById('optimizationCycles').value) || 1;
+
+            // Show loading
+            document.getElementById('optimizationLoading').style.display = 'block';
+            document.getElementById('optimizationResults').innerHTML = '';
+
+            try {
+                const response = await fetch('/api/self-improvement/optimize', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cycles: cycles })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayOptimizationResults(data);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                document.getElementById('optimizationResults').innerHTML = `
+                    <div class="improvement-card error">
+                        <h3>❌ Optimization Failed</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('optimizationLoading').style.display = 'none';
+                loadSystemStatus(); // Refresh status
+            }
+        }
+
+        // Display optimization results
+        function displayOptimizationResults(data) {
+            const resultsDiv = document.getElementById('optimizationResults');
+
+            if (!data.optimization_complete) {
+                resultsDiv.innerHTML = '<div class="improvement-card error">Optimization not completed</div>';
+                return;
+            }
+
+            const report = data.optimization_report || {};
+            const gains = report.performance_gains || {};
+            const improvements = report.improvements_applied || [];
+
+            let html = `
+        <div class="improvement-card success">
+            <h3>🎯 Autonomous Optimization Completed Successfully!</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 15px 0;">
+                <div class="stat-card">
+                    <div class="stat-number">${report.cycle_number || 'Unknown'}</div>
+                    <div>Cycle Number</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${(report.system_intelligence_delta * 100).toFixed(2)}%</div>
+                    <div>Intelligence Gain</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${(report.confidence * 100).toFixed(1)}%</div>
+                    <div>Confidence</div>
+                </div>
+            </div>
+            <p><strong>Timestamp:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+            <p><strong>Cycles Run:</strong> ${data.cycles_run || 1}</p>
+        </div>
+    `;
+
+            // Display performance gains
+            if (Object.keys(gains).length > 0) {
+                html += '<h4>⚡ Performance Improvements:</h4>';
+                html += '<div class="stats-grid">';
+
+                for (const [metric, gain] of Object.entries(gains)) {
+                    const gainPercent = (gain * 100).toFixed(2);
+                    const confidenceClass = gain > 0.05 ? 'confidence-high' :
+                        gain > 0.02 ? 'confidence-medium' : 'confidence-low';
+
+                    html += `
+            <div class="stat-card">
+                <div class="stat-number">${gainPercent}%</div>
+                <div>${metric.replace(/_/g, ' ')}</div>
+                <div class="progress-indicator">
+                    <div class="progress-fill ${confidenceClass}" style="width: ${Math.min(100, Math.abs(gain) * 500)}%"></div>
+                </div>
+            </div>
+        `;
+                }
+
+                html += '</div>';
+            }
+
+            // Display applied improvements
+            if (improvements.length > 0) {
+                html += '<h4>🔧 Improvements Applied:</h4>';
+
+                improvements.forEach((improvement, index) => {
+                    const opp = improvement.opportunity || {};
+                    const result = improvement.result || {};
+
+                    html += `
+            <div class="improvement-card info">
+                <h5>🔧 Improvement ${index + 1}: ${opp.type || 'Unknown Type'}</h5>
+                <p><strong>Priority:</strong> <span style="background: #e9ecef; padding: 2px 8px; border-radius: 12px;">${opp.priority || 'Medium'}</span></p>
+                <p><strong>Description:</strong> ${opp.description || 'No description available'}</p>
+
+                ${result.type ? `
+                    <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                        <strong>🔧 Applied Technique:</strong> ${result.type.replace(/_/g, ' ')}
+                        ${result.techniques_applied ? `
+                            <p><strong>Techniques:</strong> ${result.techniques_applied.join(', ')}</p>
+                        ` : ''}
+                        ${result.estimated_gain ? `
+                            <p><strong>Estimated Gain:</strong> ${(result.estimated_gain * 100).toFixed(2)}%</p>
+                        ` : ''}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+                });
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Trigger meta-learning analysis
+        async function triggerMetaLearning() {
+            const resultsDiv = document.getElementById('metaLearningResults');
+            resultsDiv.innerHTML = '<div class="loading">Analyzing meta-learning patterns...</div>';
+
+            try {
+                const response = await fetch('/api/self-improvement/meta-learn');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayMetaLearningResults(data.meta_learning_report);
+                } else if (response.status === 401) {
+                    resultsDiv.innerHTML = `
+                <div class="improvement-card error">
+                    <h3>🔒 Authorization Required</h3>
+                    <p>Meta-learning analysis requires proper authorization.</p>
+                    <p>Please check your API key or contact system administrator.</p>
+                </div>
+            `;
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+            <div class="improvement-card error">
+                <h3>❌ Meta-Learning Analysis Failed</h3>
+                <p>Error: ${error.message}</p>
+                <p>Please try again or check system logs for details.</p>
+            </div>
+        `;
+            }
+        }
+
+        // Display meta-learning results
+        function displayMetaLearningResults(report) {
+            const resultsDiv = document.getElementById('metaLearningResults');
+
+            if (!report) {
+                resultsDiv.innerHTML = '<div class="improvement-card error">No meta-learning report available</div>';
+                return;
+            }
+
+            let html = `
+                <div class="improvement-card success">
+                    <h3>🔮 Meta-Learning Analysis Completed</h3>
+                    <p><strong>Timestamp:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+                    <p><strong>Learning Cycles Analyzed:</strong> ${report.learning_cycles_analyzed || 0}</p>
+                    <p><strong>Overall Improvement:</strong> ${(report.overall_improvement * 100).toFixed(2)}%</p>
+                </div>
+            `;
+
+            // Display learning patterns
+            const patterns = report.learning_patterns_identified || [];
+            if (patterns.length > 0) {
+                html += '<h4>🎯 Identified Learning Patterns:</h4>';
+
+                patterns.forEach((pattern, index) => {
+                    if (pattern.error) {
+                        html += `
+                            <div class="improvement-card error">
+                                <h5>❌ Pattern Analysis Error</h5>
+                                <p>${pattern.error}</p>
+                            </div>
+                        `;
+                    } else {
+                        const effectiveness = (pattern.effectiveness * 100).toFixed(1);
+                        html += `
+                            <div class="pattern-item">
+                                <h5>📈 Pattern ${index + 1}: ${pattern.pattern || 'Unknown'}</h5>
+                                <p><strong>Description:</strong> ${pattern.description || 'No description'}</p>
+                                <p><strong>Effectiveness:</strong> ${effectiveness}%</p>
+                                ${pattern.frequency ? `<p><strong>Frequency:</strong> ${pattern.frequency}</p>` : ''}
+                            </div>
+                        `;
+                    }
+                });
+            }
+
+            // Display strategy improvements
+            const strategyImprovements = report.strategy_improvements || {};
+            if (Object.keys(strategyImprovements).length > 0) {
+                html += '<h4>🔧 Strategy Improvements:</h4>';
+
+                if (strategyImprovements.focus_areas) {
+                    html += `
+                        <div class="improvement-card info">
+                            <h5>🎯 Focus Areas:</h5>
+                            <p>${strategyImprovements.focus_areas.join(', ')}</p>
+                            ${strategyImprovements.confidence_boost ? `
+                                <p><strong>Confidence Boost:</strong> ${(strategyImprovements.confidence_boost * 100).toFixed(1)}%</p>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+
+                if (strategyImprovements.recommended_actions) {
+                    html += '<h5>📋 Recommended Actions:</h5>';
+                    strategyImprovements.recommended_actions.forEach(action => {
+                        html += `
+                            <div class="recommendation-item">
+                                <strong>•</strong> ${action}
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Display system recommendations
+            const recommendations = report.system_recommendations || [];
+            if (recommendations.length > 0) {
+                html += '<h4>💡 System Recommendations:</h4>';
+                recommendations.forEach(rec => {
+                    html += `
+                        <div class="recommendation-item">
+                            <strong>•</strong> ${rec}
+                        </div>
+                    `;
+                });
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Load learning history
+        async function loadLearningHistory() {
+            const historyDiv = document.getElementById('learningHistory');
+            historyDiv.innerHTML = '<div class="loading">Loading learning history...</div>';
+
+            try {
+                const response = await fetch('/api/self-improvement/history');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayLearningHistory(data.history);
+                } else if (response.status === 401) {
+                    historyDiv.innerHTML = `
+                <div class="improvement-card error">
+                    <h3>🔒 Authorization Required</h3>
+                    <p>Access to learning history requires proper authorization.</p>
+                </div>
+            `;
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                historyDiv.innerHTML = `
+            <div class="improvement-card error">
+                <h3>❌ History Load Failed</h3>
+                <p>Error: ${error.message}</p>
+            </div>
+        `;
+            }
+        }
+
+        // Display learning history
+        function displayLearningHistory(history) {
+            const historyDiv = document.getElementById('learningHistory');
+
+            if (!history || history.length === 0) {
+                historyDiv.innerHTML = `
+                    <div class="improvement-card info">
+                        <h3>📚 No Learning History Available</h3>
+                        <p>Run some optimization cycles to build learning history</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<h3>📖 Learning History</h3>';
+
+            // Отображаем последние 5 циклов (в обратном порядке - самые новые первые)
+            const recentCycles = history.slice(-5).reverse();
+
+            recentCycles.forEach((cycle, index) => {
+                const gains = cycle.performance_gains || {};
+                const improvements = cycle.improvements_applied || [];
+                const intelligenceGain = (cycle.system_intelligence_delta * 100).toFixed(2);
+                const confidence = (cycle.confidence * 100).toFixed(1);
+
+                html += `
+                    <div class="cycle-item">
+                        <h4>🔄 Cycle ${cycle.cycle_number || 'Unknown'}
+                            <span style="font-size: 0.8em; color: #6c757d;">
+                                (${new Date(cycle.timestamp).toLocaleString()})
+                            </span>
+                        </h4>
+
+                        <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                            <div>
+                                <strong>Intelligence Gain:</strong> ${intelligenceGain}%
+                            </div>
+                            <div>
+                                <strong>Confidence:</strong> ${confidence}%
+                            </div>
+                        </div>
+
+                        ${Object.keys(gains).length > 0 ? `
+                            <div style="margin: 10px 0;">
+                                <strong>Performance Gains:</strong>
+                                <div style="font-size: 0.9em; margin-top: 5px;">
+                                    ${Object.entries(gains).map(([metric, gain]) =>
+                    `${metric}: ${(gain * 100).toFixed(2)}%`
+                ).join(' | ')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${improvements.length > 0 ? `
+                            <div style="margin: 10px 0;">
+                                <strong>Applied Improvements:</strong> ${improvements.length}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            if (history.length > 5) {
+                html += `<p style="text-align: center; color: #6c757d;">
+                    <em>Showing latest 5 of ${history.length} cycles</em>
+                </p>`;
+            }
+
+            historyDiv.innerHTML = html;
+        }
+
+        // Анализируем непрерывно обновляемые данные
+        function startContinuousMonitoring() {
+            // Обновляем статус каждые 30 секунд
+            setInterval(loadSystemStatus, 30000);
+        }
+
+        // Запускаем мониторинг после загрузки
+        document.addEventListener('DOMContentLoaded', startContinuousMonitoring);
+    </script>
+</body>
+
+</html>

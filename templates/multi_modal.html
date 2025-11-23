@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Modal Integration - AGI System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .modal-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #6f42c1;
+        }
+
+        .integration-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .integration-card.success { border-left: 4px solid #28a745; }
+        .integration-card.warning { border-left: 4px solid #ffc107; }
+        .integration-card.error { border-left: 4px solid #dc3545; }
+
+        .synergy-item {
+            background: #e7f3ff;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #6f42c1;
+        }
+
+        .modal-icon {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🌍 Multi-Modal Integration Dashboard</h1>
+            <p>Advanced integration of text, image, and audio data</p>
+        </header>
+
+        <!-- System Status -->
+        <div class="modal-section">
+            <h2>📊 Multi-Modal System Status</h2>
+            <div id="systemStatus" class="loading">Loading system status...</div>
+        </div>
+
+        <!-- Integration Controls -->
+        <div class="modal-section">
+            <h2>🔍 Multi-Modal Integration</h2>
+            <div class="form-group">
+                <label for="conceptInput">Concepts to Integrate (comma-separated):</label>
+                <input type="text" id="conceptInput" placeholder="Machine_Learning, Computer_Vision, AI_Ethics"
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <button onclick="performComprehensiveIntegration()">🚀 Perform Multi-Modal Integration</button>
+            <button onclick="enrichKnowledgeGraph()">📈 Enrich Knowledge Graph</button>
+            <div id="integrationLoading" class="loading" style="display: none;">Integrating multi-modal data...</div>
+        </div>
+
+        <!-- Integration Results -->
+        <div class="modal-section">
+            <h2>📈 Integration Results</h2>
+            <div id="integrationResults"></div>
+        </div>
+
+        <!-- Synergy Analysis -->
+        <div class="modal-section">
+            <h2>⚡ Cross-Modal Synergies</h2>
+            <button onclick="analyzeSynergies()">🔍 Analyze Modal Synergies</button>
+            <div id="synergyResults"></div>
+        </div>
+
+        <!-- Real-time Monitoring -->
+        <div class="modal-section">
+            <h2>📡 Real-time Data Monitoring</h2>
+            <button onclick="monitorData()">📡 Monitor Real-time Updates</button>
+            <div id="monitoringResults"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemStatus();
+        });
+
+        // Load system status
+        async function loadSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            try {
+                const response = await fetch('/api/multi-modal/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySystemStatus(data);
+                } else {
+                    statusDiv.innerHTML = `<div class="integration-card error">Error loading status: ${response.status}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="integration-card error">Connection error: ${error.message}</div>`;
+            }
+        }
+
+        // Display system status
+        function displaySystemStatus(data) {
+            const statusDiv = document.getElementById('systemStatus');
+
+            statusDiv.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${data.api_integration ? '✅' : '❌'}</div>
+                        <div>API Integration</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.multi_modal_integrator ? '✅' : '❌'}</div>
+                        <div>Integrator Active</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.simulation_ready ? '✅' : '❌'}</div>
+                        <div>Simulation Ready</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.available_modalities ? data.available_modalities.length : 0}</div>
+                        <div>Modalities</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Available Modalities:</strong>
+                    <div style="margin-top: 10px;">
+                        ${data.available_modalities ? data.available_modalities.map(mod =>
+                            `<span style="background: #e9ecef; padding: 5px 10px; border-radius: 15px; margin: 2px;">${mod}</span>`
+                        ).join('') : 'None'}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Perform comprehensive integration
+        async function performComprehensiveIntegration() {
+            const conceptInput = document.getElementById('conceptInput').value.trim();
+            if (!conceptInput) {
+                alert('Please enter concepts to integrate');
+                return;
+            }
+
+            const concepts = conceptInput.split(',').map(c => c.trim()).filter(c => c);
+
+            // Show loading
+            document.getElementById('integrationLoading').style.display = 'block';
+            document.getElementById('integrationResults').innerHTML = '';
+
+            try {
+                const response = await fetch('/api/multi-modal/integrate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ concepts: concepts })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayIntegrationResults(data.integration_report);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                document.getElementById('integrationResults').innerHTML = `
+                    <div class="integration-card error">
+                        <h3>❌ Integration Failed</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('integrationLoading').style.display = 'none';
+            }
+        }
+
+        // Display integration results
+        function displayIntegrationResults(report) {
+            const resultsDiv = document.getElementById('integrationResults');
+
+            if (!report) {
+                resultsDiv.innerHTML = '<div class="integration-card error">No integration report available</div>';
+                return;
+            }
+
+            let html = `
+                <div class="integration-card success">
+                    <h3>🎯 Multi-Modal Integration Completed</h3>
+                    <p><strong>Timestamp:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+                    <p><strong>Concepts Processed:</strong> ${report.concepts_processed ? report.concepts_processed.length : 0}</p>
+                    <p><strong>Overall Impact:</strong> ${(report.overall_impact * 100).toFixed(1)}%</p>
+                </div>
+            `;
+
+            // Display integration phases
+            if (report.integration_phases) {
+                html += '<h4>🔄 Integration Phases:</h4>';
+
+                for (const [phaseName, phaseResult] of Object.entries(report.integration_phases)) {
+                    const displayName = phaseName.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    html += `
+                        <div class="integration-card">
+                            <h5>${displayName}</h5>
+                            ${phaseResult.concepts_processed ? `<p><strong>Concepts:</strong> ${phaseResult.concepts_processed}</p>` : ''}
+                            ${phaseResult.successful_integrations ? `<p><strong>Successful:</strong> ${phaseResult.successful_integrations}</p>` : ''}
+                            ${phaseResult.data_sources_used ? `<p><strong>Sources:</strong> ${phaseResult.data_sources_used.join(', ')}</p>` : ''}
+                            ${phaseResult.message ? `<p><em>${phaseResult.message}</em></p>` : ''}
+                        </div>
+                    `;
+                }
+            }
+
+            // Display cross-modal synergies
+            if (report.cross_modal_synergies && report.cross_modal_synergies.length > 0) {
+                html += '<h4>⚡ Cross-Modal Synergies:</h4>';
+                report.cross_modal_synergies.forEach(synergy => {
+                    html += `
+                        <div class="synergy-item">
+                            <strong>${synergy}</strong>
+                        </div>
+                    `;
+                });
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Enrich knowledge graph
+        async function enrichKnowledgeGraph() {
+            const conceptInput = document.getElementById('conceptInput').value.trim();
+            if (!conceptInput) {
+                alert('Please enter a concept to enrich');
+                return;
+            }
+
+            const concepts = conceptInput.split(',').map(c => c.trim()).filter(c => c);
+            const concept = concepts[0]; // Take first concept
+
+            // Show loading
+            document.getElementById('integrationLoading').style.display = 'block';
+            document.getElementById('integrationResults').innerHTML = '';
+
+            try {
+                const response = await fetch('/api/multi-modal/enrich-knowledge', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ concept: concept, sources: ['wiki_api', 'news_api'] })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayEnrichmentResults(data.enrichment_result);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                document.getElementById('integrationResults').innerHTML = `
+                    <div class="integration-card error">
+                        <h3>❌ Enrichment Failed</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('integrationLoading').style.display = 'none';
+            }
+        }
+
+        // Display enrichment results
+        function displayEnrichmentResults(result) {
+            const resultsDiv = document.getElementById('integrationResults');
+
+            if (!result) {
+                resultsDiv.innerHTML = '<div class="integration-card error">No enrichment result available</div>';
+                return;
+            }
+
+            let html = '<h3>📈 Knowledge Graph Enrichment Results</h3>';
+
+            for (const [source, sourceResult] of Object.entries(result)) {
+                const statusIcon = sourceResult.error ? '❌' : '✅';
+                html += `
+                    <div class="integration-card ${sourceResult.error ? 'error' : 'success'}">
+                        <h4>${statusIcon} ${source.replace('_', ' ').toUpperCase()}</h4>
+                `;
+
+                if (sourceResult.error) {
+                    html += `<p><strong>Error:</strong> ${sourceResult.error}</p>`;
+                } else {
+                    html += `
+                        <p><strong>Integrated Relationships:</strong> ${sourceResult.integrated_relationships ? sourceResult.integrated_relationships.length : 0}</p>
+                        <p><strong>Updated Attributes:</strong> ${sourceResult.updated_attributes ? sourceResult.updated_attributes.length : 0}</p>
+                    `;
+
+                    if (sourceResult.updated_attributes && sourceResult.updated_attributes.length > 0) {
+                        html += '<p><strong>Attributes:</strong> ' + sourceResult.updated_attributes.join(', ') + '</p>';
+                    }
+                }
+
+                html += '</div>';
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Analyze synergies
+        async function analyzeSynergies() {
+            const resultsDiv = document.getElementById('synergyResults');
+            resultsDiv.innerHTML = '<div class="loading">Analyzing cross-modal synergies...</div>';
+
+            try {
+                const response = await fetch('/api/multi-modal/synergy-analysis');
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySynergyResults(data.synergy_report);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="integration-card error">
+                        <h3>❌ Synergy Analysis Failed</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display synergy results
+        function displaySynergyResults(report) {
+            const resultsDiv = document.getElementById('synergyResults');
+
+            if (!report) {
+                resultsDiv.innerHTML = '<div class="integration-card error">No synergy report available</div>';
+                return;
+            }
+
+            let html = `
+                <div class="integration-card success">
+                    <h3>⚡ Cross-Modal Synergy Analysis</h3>
+                    <p><strong>System Intelligence Gain:</strong> ${(report.system_intelligence_gain * 100).toFixed(1)}%</p>
+                    <p><strong>Modality Interactions:</strong> ${report.modality_interactions ? report.modality_interactions.length : 0}</p>
+                </div>
+            `;
+
+            // Display synergy effects
+            if (report.synergy_effects) {
+                html += '<h4>🎯 Synergy Effects:</h4>';
+                for (const [effect, strength] of Object.entries(report.synergy_effects)) {
+                    const percentage = (strength * 100).toFixed(1);
+                    html += `
+                        <div class="synergy-item">
+                            <strong>${effect}:</strong> ${percentage}%
+                        </div>
+                    `;
+                }
+            }
+
+            // Display knowledge synthesis metrics
+            if (report.knowledge_synthesis_metrics) {
+                html += '<h4>📊 Knowledge Synthesis Metrics:</h4>';
+                html += '<div class="stats-grid">';
+
+                for (const [metric, value] of Object.entries(report.knowledge_synthesis_metrics)) {
+                    const percentage = (value * 100).toFixed(1);
+                    html += `
+                        <div class="stat-card">
+                            <div class="stat-number">${percentage}%</div>
+                            <div>${metric.replace('_', ' ')}</div>
+                        </div>
+                    `;
+                }
+
+                html += '</div>';
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Monitor real-time data
+        async function monitorData() {
+            const conceptInput = document.getElementById('conceptInput').value.trim();
+            if (!conceptInput) {
+                alert('Please enter concepts to monitor');
+                return;
+            }
+
+            const concepts = conceptInput.split(',').map(c => c.trim()).filter(c => c);
+
+            const resultsDiv = document.getElementById('monitoringResults');
+            resultsDiv.innerHTML = '<div class="loading">Monitoring real-time data...</div>';
+
+            try {
+                const response = await fetch('/api/multi-modal/monitor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ concepts: concepts })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayMonitoringResults(data.monitoring_report);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="integration-card error">
+                        <h3>❌ Monitoring Failed</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display monitoring results
+        function displayMonitoringResults(report) {
+            const resultsDiv = document.getElementById('monitoringResults');
+
+            if (!report) {
+                resultsDiv.innerHTML = '<div class="integration-card error">No monitoring report available</div>';
+                return;
+            }
+
+            let html = `
+                <div class="integration-card success">
+                    <h3>📡 Real-time Data Monitoring</h3>
+                    <p><strong>Timestamp:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+                    <p><strong>Monitored Concepts:</strong> ${report.monitored_concepts ? report.monitored_concepts.length : 0}</p>
+                    <p><strong>Updates Found:</strong> ${report.updates_found ? report.updates_found.length : 0}</p>
+                </div>
+            `;
+
+            // Display updates found
+            if (report.updates_found && report.updates_found.length > 0) {
+                html += '<h4>🔄 Updates Found:</h4>';
+
+                report.updates_found.forEach(update => {
+                    html += `
+                        <div class="integration-card">
+                            <h5>📝 ${update.concept}</h5>
+                            <p><strong>Source:</strong> ${update.source}</p>
+                            <p><strong>Updates:</strong> ${update.updates ? update.updates.length : 0}</p>
+
+                            ${update.updates && update.updates.length > 0 ? `
+                                <div style="margin-top: 10px;">
+                                    ${update.updates.slice(0, 2).map(news => `
+                                        <div class="synergy-item">
+                                            <strong>${news.title}</strong>
+                                            <p style="margin: 5px 0; font-size: 0.9em;">${news.description}</p>
+                                            <p class="progress-text">Relevance: ${(news.relevance_score * 100).toFixed(1)}%</p>
+                                        </div>
+                                    `).join('')}
+                                    ${update.updates.length > 2 ? `<p><em>+ ${update.updates.length - 2} more updates</em></p>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

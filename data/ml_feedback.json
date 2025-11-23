@@ -1,0 +1,806 @@
+{
+  "feedbacks": [
+    {
+      "id": "simple_fb_1_1763015156",
+      "timestamp": "2025-11-13T09:25:56.499109",
+      "text": "трансформеры revolutionized nlp",
+      "prediction": {
+        "subject": "трансформеры revolutionized",
+        "object": "nlp",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Трансформеры",
+        "relation": "revolutionized",
+        "object": "Nlp",
+        "relationship_type": "вызывает"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_11_1763016269",
+      "timestamp": "2025-11-13T09:44:29.544674",
+      "text": "нейронные сети применяют алгоритмы",
+      "prediction": {
+        "subject": "нейронные сети",
+        "object": "алгоритмы",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "нейронные сети",
+        "relation": "применяют",
+        "object": "алгоритмы",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_12_1763016269",
+      "timestamp": "2025-11-13T09:44:29.553081",
+      "text": "GAN состоят из генератора и дискриминатора",
+      "prediction": {
+        "subject": "GAN состоят",
+        "object": "дискриминатора",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "GAN",
+        "relation": "состоят из",
+        "object": "генератора и дискриминатора",
+        "relationship_type": "includes"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_13_1763016269",
+      "timestamp": "2025-11-13T09:44:29.557159",
+      "text": "BERT улучшает понимание контекста",
+      "prediction": {
+        "subject": "BERT улучшает",
+        "object": "контекста",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "BERT",
+        "relation": "улучшает",
+        "object": "понимание контекста",
+        "relationship_type": "improves"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_43_1763017887",
+      "timestamp": "2025-11-13T10:11:27.401362",
+      "text": "обучение с подкреплением применяется в игровых ai системах",
+      "prediction": {
+        "subject": "обучение с",
+        "object": "системах",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "обучение с подкреплением",
+        "relation": "применяется",
+        "object": "игровых ai системах",
+        "relationship_type": "использует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_50_1763018896",
+      "timestamp": "2025-11-13T10:28:16.716852",
+      "text": "Reinforcement learning расширяет возможности ИИ",
+      "prediction": {
+        "subject": "Reinforcement learning",
+        "object": "ИИ",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": "расширяет",
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_52_1763019071",
+      "timestamp": "2025-11-13T10:31:11.196510",
+      "text": "нейронные сети применяют алгоритмы машинного обучения",
+      "prediction": {
+        "subject": "нейронные сети",
+        "object": "обучения",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "нейронные сети",
+        "relation": "применяют",
+        "object": "алгоритмы машинного обучения",
+        "relationship_type": "использует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_53_1763019071",
+      "timestamp": "2025-11-13T10:31:11.206999",
+      "text": "искусственный интеллект включает глубокое обучение",
+      "prediction": {
+        "subject": "искусственный интеллект",
+        "object": "обучение",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "искусственный интеллект",
+        "relation": "включает",
+        "object": "глубокое обучение",
+        "relationship_type": "включает"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_56_1763019071",
+      "timestamp": "2025-11-13T10:31:11.235235",
+      "text": "нейрон является частью нейронной сети",
+      "prediction": {
+        "subject": "нейрон является",
+        "object": "сети",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "нейрон",
+        "relation": "является частью",
+        "object": "нейронной сети",
+        "relationship_type": "является_части"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_57_1763019071",
+      "timestamp": "2025-11-13T10:31:11.244349",
+      "text": "GAN создает реалистичные изображения",
+      "prediction": {
+        "subject": "GAN создает",
+        "object": "изображения",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "GAN",
+        "relation": "создает",
+        "object": "реалистичные изображения",
+        "relationship_type": "создает"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_58_1763019071",
+      "timestamp": "2025-11-13T10:31:11.253316",
+      "text": "обучение с подкреплением требует больших данных",
+      "prediction": {
+        "subject": "обучение с",
+        "object": "данных",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "обучение с подкреплением",
+        "relation": "требует",
+        "object": "больших данных",
+        "relationship_type": "требует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_59_1763019071",
+      "timestamp": "2025-11-13T10:31:11.262669",
+      "text": "метод Monte Carlo применяет случайную выборку",
+      "prediction": {
+        "subject": "метод Monte",
+        "object": "выборку",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "метод Monte Carlo",
+        "relation": "применяет",
+        "object": "случайную выборку",
+        "relationship_type": "применяет"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_60_1763019071",
+      "timestamp": "2025-11-13T10:31:11.279402",
+      "text": "рекуррентные нейронные сети обрабатывают временные ряды эффективнее классических методов",
+      "prediction": {
+        "subject": "рекуррентные нейронные",
+        "object": "методов",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "рекуррентные нейронные сети",
+        "relation": "обрабатывают",
+        "object": "временные ряды",
+        "relationship_type": "использует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_61_1763019071",
+      "timestamp": "2025-11-13T10:31:11.284430",
+      "text": "Autoencoders используются для снижения размерности данных в unsupervised learning",
+      "prediction": {
+        "subject": "Autoencoders используются",
+        "object": "learning",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Autoencoders",
+        "relation": "используются",
+        "object": "снижения размерности данных",
+        "relationship_type": "использует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_62_1763019071",
+      "timestamp": "2025-11-13T10:31:11.289872",
+      "text": "Reinforcement learning требует большого количества итераций для сходимости",
+      "prediction": {
+        "subject": "Reinforcement learning",
+        "object": "сходимости",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Reinforcement learning",
+        "relation": "требует",
+        "object": "большого количества итераций",
+        "relationship_type": "требует"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_63_1763019071",
+      "timestamp": "2025-11-13T10:31:11.295411",
+      "text": "Transfer learning расширяет возможности pre-trained моделей",
+      "prediction": {
+        "subject": "Transfer learning",
+        "object": "моделей",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Transfer learning",
+        "relation": "расширяет",
+        "object": "возможности pre-trained моделей",
+        "relationship_type": "расширяет"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_64_1763019643",
+      "timestamp": "2025-11-13T10:40:43.002307",
+      "text": "A uses B",
+      "prediction": {
+        "subject": "A uses",
+        "object": "B",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "A",
+        "relation": "uses",
+        "object": "B",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_65_1763019643",
+      "timestamp": "2025-11-13T10:40:43.007652",
+      "text": "C includes D",
+      "prediction": {
+        "subject": "C includes",
+        "object": "D",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "C",
+        "relation": "includes",
+        "object": "D",
+        "relationship_type": "includes"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_66_1763019643",
+      "timestamp": "2025-11-13T10:40:43.023984",
+      "text": "Neural networks use machine learning algorithms",
+      "prediction": {
+        "subject": "Neural networks",
+        "object": "algorithms",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Neural networks",
+        "relation": "use",
+        "object": "machine learning algorithms",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_67_1763019643",
+      "timestamp": "2025-11-13T10:40:43.028909",
+      "text": "AI includes deep learning techniques",
+      "prediction": {
+        "subject": "AI includes",
+        "object": "techniques",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "AI",
+        "relation": "includes",
+        "object": "deep learning techniques",
+        "relationship_type": "includes"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_68_1763019643",
+      "timestamp": "2025-11-13T10:40:43.034561",
+      "text": "Transformers caused revolution in NLP",
+      "prediction": {
+        "subject": "Transformers caused",
+        "object": "NLP",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Transformers",
+        "relation": "caused",
+        "object": "revolution in NLP",
+        "relationship_type": "caused_by"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_71_1763023323",
+      "timestamp": "2025-11-13T11:42:03.271289",
+      "text": "машинное обучение использует нейронные сети",
+      "prediction": {
+        "subject": "машинное обучение",
+        "object": "сети",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "машинное обучение",
+        "relation": "использует",
+        "object": "нейронные сети",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_72_1763023323",
+      "timestamp": "2025-11-13T11:42:03.276293",
+      "text": "трансформеры используют механизм внимания",
+      "prediction": {
+        "subject": "трансформеры используют",
+        "object": "внимания",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "трансформеры",
+        "relation": "используют",
+        "object": "механизм внимания",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_73_1763023323",
+      "timestamp": "2025-11-13T11:42:03.281205",
+      "text": "рекуррентные нейронные сети обрабатывают временные ряды",
+      "prediction": {
+        "subject": "рекуррентные нейронные",
+        "object": "ряды",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "рекуррентные нейронные сети",
+        "relation": "обрабатывают",
+        "object": "временные ряды",
+        "relationship_type": "uses"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_78_1763023323",
+      "timestamp": "2025-11-13T11:42:03.309860",
+      "text": "данные требуют предварительной обработки",
+      "prediction": {
+        "subject": "данные требуют",
+        "object": "обработки",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "данные",
+        "relation": "требуют",
+        "object": "предварительной обработки",
+        "relationship_type": "requires"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_79_1763023323",
+      "timestamp": "2025-11-13T11:42:03.351498",
+      "text": "мета-обучение оптимизирует процесс обучения моделей",
+      "prediction": {
+        "subject": "мета-обучение оптимизирует",
+        "object": "моделей",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "мета-обучение",
+        "relation": "оптимизирует",
+        "object": "процесс обучения моделей",
+        "relationship_type": "optimizes"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_80_1763023323",
+      "timestamp": "2025-11-13T11:42:03.356975",
+      "text": "нейроэволюция эволюционирует архитектуры нейронных сетей",
+      "prediction": {
+        "subject": "нейроэволюция эволюционирует",
+        "object": "сетей",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "нейроэволюция",
+        "relation": "эволюционирует",
+        "object": "архитектуры нейронных сетей",
+        "relationship_type": "evolves"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_81_1763023323",
+      "timestamp": "2025-11-13T11:42:03.362182",
+      "text": "федеративное обучение защищает приватность пользовательских данных",
+      "prediction": {
+        "subject": "федеративное обучение",
+        "object": "данных",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "федеративное обучение",
+        "relation": "защищает",
+        "object": "приватность пользовательских данных",
+        "relationship_type": "protects"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_82_1763023323",
+      "timestamp": "2025-11-13T11:42:03.367429",
+      "text": "few-shot обучение адаптирует модели к новым задачам с минимальными примерами",
+      "prediction": {
+        "subject": "few-shot обучение",
+        "object": "примерами",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "few-shot обучение",
+        "relation": "адаптирует",
+        "object": "модели к новым задачам с минимальными примерами",
+        "relationship_type": "adapts"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "simple_fb_83_1763023323",
+      "timestamp": "2025-11-13T11:42:03.373651",
+      "text": "рекуррентные сети обрабатывают последовательные данные",
+      "prediction": {
+        "subject": "рекуррентные сети",
+        "object": "данные",
+        "relationship_type": "uses"
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "рекуррентные сети",
+        "relation": "обрабатывают",
+        "object": "последовательные данные",
+        "relationship_type": "processes"
+      },
+      "source": "simple_system"
+    },
+    {
+      "id": "unified_fb_84_1763033413",
+      "timestamp": "2025-11-13T14:30:13.805518",
+      "text": "трансформеры revolutionized nlp",
+      "prediction": {
+        "subject": "Трансформеры",
+        "relation": "revolutionized",
+        "object": "Nlp",
+        "type": "caused_by",
+        "confidence": 0.34163228810011287,
+        "index": 0
+      },
+      "is_correct": false,
+      "user_correction": {
+        "relationship_type": "caused_by",
+        "type": "simple_type_correction"
+      },
+      "source": "unified_system"
+    },
+    {
+      "id": "unified_fb_87_1763033944",
+      "timestamp": "2025-11-13T14:39:04.041495",
+      "text": "нейросети применяют алгоритмы",
+      "prediction": {
+        "subject": "Нейросети",
+        "relation": "применяют",
+        "object": "Алгоритмы",
+        "type": "uses",
+        "confidence": 0.22099425111267113,
+        "index": 0
+      },
+      "is_correct": false,
+      "user_correction": {
+        "subject": "Нейросети",
+        "relation": "применяют",
+        "object": "Алгоритмы",
+        "relationship_type": "uses",
+        "type": "full_correction"
+      },
+      "source": "unified_system"
+    },
+    {
+      "id": "unified_fb_88_1763047430",
+      "timestamp": "2025-11-13T18:23:50.264077",
+      "text": "unknown text",
+      "prediction": {
+        "subject": "",
+        "relation": "",
+        "object": "",
+        "type": "related_to",
+        "confidence": 0.0,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "relationship_type": "uses",
+        "type": "simple_type_correction"
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.0
+      }
+    },
+    {
+      "id": "unified_fb_89_1763050681",
+      "timestamp": "2025-11-13T19:18:01.662613",
+      "text": "нейронные сети применяют алгоритмы",
+      "prediction": {
+        "subject": "Нейронные Сети",
+        "relation": "применяют",
+        "object": "Алгоритмы",
+        "type": "uses",
+        "confidence": 0.4008537431180572,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.4008537431180572
+      }
+    },
+    {
+      "id": "unified_fb_91_1763052149",
+      "timestamp": "2025-11-13T19:42:29.661949",
+      "text": "GAN создает реалистичные изображения",
+      "prediction": {
+        "subject": "Gan",
+        "relation": "создает",
+        "object": "Реалистичные Изображения",
+        "type": "creates",
+        "confidence": 0.21485117558870778,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.21485117558870778
+      }
+    },
+    {
+      "id": "unified_fb_95_1763052959",
+      "timestamp": "2025-11-13T19:55:59.121216",
+      "text": "нейронные сети применяют алгоритмы машинного обучения",
+      "prediction": {
+        "subject": "Нейронные Сети",
+        "relation": "применяют",
+        "object": "Алгоритмы Машинного Обучения",
+        "type": "uses",
+        "confidence": 0.4008537431180572,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.4008537431180572
+      }
+    },
+    {
+      "id": "unified_fb_97_1763053529",
+      "timestamp": "2025-11-13T20:05:29.429241",
+      "text": "трансформеры revolutionized обработку естественного языка",
+      "prediction": {
+        "subject": "Трансформеры",
+        "relation": "revolutionized",
+        "object": "Обработку Естественного Языка",
+        "type": "caused_by",
+        "confidence": 0.44896626810576734,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.44896626810576734
+      }
+    },
+    {
+      "id": "unified_fb_101_1763058936",
+      "timestamp": "2025-11-13T21:35:36.256609",
+      "text": "трансформеры вызывают революцию в NLP",
+      "prediction": {
+        "subject": "Трансформеры",
+        "relation": "вызывают",
+        "object": "Революцию В Nlp",
+        "type": "caused_by",
+        "confidence": 0.4245726487524069,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.4245726487524069
+      }
+    },
+    {
+      "id": "unified_fb_105_1763059672",
+      "timestamp": "2025-11-13T21:47:52.215004",
+      "text": "BERT вызывает революцию в понимании контекста",
+      "prediction": {
+        "subject": "Bert",
+        "relation": "вызывает",
+        "object": "Революцию Понимании Контекста",
+        "type": "caused_by",
+        "confidence": 0.2836888909763625,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.2836888909763625
+      }
+    },
+    {
+      "id": "unified_fb_107_1763060062",
+      "timestamp": "2025-11-13T21:54:22.021529",
+      "text": "нейронные сети применяют алгоритмы глубокого обучения для распознавания образов",
+      "prediction": {
+        "subject": "Нейронные Сети",
+        "relation": "применяют",
+        "object": "Алгоритмы Глубокого Обучения Распознавания Образов",
+        "type": "uses",
+        "confidence": 0.4008537431180572,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.4008537431180572
+      }
+    },
+    {
+      "id": "unified_fb_41_1763125053",
+      "timestamp": "2025-11-14T15:57:33.287035",
+      "text": "Hybrid_Multimodal_Transformers объединяют Vision и Language модели",
+      "prediction": {
+        "subject": "Hybrid_Multimodal_Transformers Объединяют Vision И Language Модели",
+        "relation": "related_to",
+        "object": "Unknown",
+        "type": "caused_by",
+        "confidence": 0.18179516855089808,
+        "index": 0,
+        "analysis_method": "unknown"
+      },
+      "is_correct": true,
+      "user_correction": {
+        "type": "unknown",
+        "data": null,
+        "confidence_boost": 0.0
+      },
+      "source": "unified_system",
+      "metadata": {
+        "analysis_method": "unknown",
+        "confidence": 0.18179516855089808
+      }
+    }
+  ],
+  "statistics": {
+    "total_feedbacks": 41,
+    "positive_feedbacks": 9,
+    "negative_feedbacks": 32,
+    "accuracy": 0.21951219512195122,
+    "last_updated": "2025-11-22T21:11:10.225209",
+    "training_examples_used": 85
+  },
+  "version": "2.0"
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGI Knowledge Graph</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/graph.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/" class="active">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>📊 AGI Knowledge Graph Visualizer</h1>
+            <p>Интерактивная визуализация графа знаний системы искусственного интеллекта</p>
+        </header>
+
+        <div class="controls">
+            <button id="add-concept-btn">➕ Добавить концепт</button>
+            <button id="add-relationship-btn">🔗 Добавить связь</button>
+            <button id="reset-view-btn">🔄 Сброс вида</button>
+        </div>
+
+        <div class="main-content">
+            <div id="graph-container">
+                <svg id="knowledge-graph"></svg>
+            </div>
+
+            <div id="sidebar">
+                <h3>Все концепты (<span id="concept-count">0</span>)</h3>
+                <div id="concepts-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления концепта -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>➕ Добавить новый концепт</h3>
+            <form id="concept-form">
+                <div class="form-group">
+                    <label for="concept-name">Название концепта:</label>
+                    <input type="text" id="concept-name" placeholder="Введите название" required>
+                </div>
+                <div class="form-group">
+                    <label for="concept-type">Тип концепта:</label>
+                    <select id="concept-type">
+                        <option value="technology">Технология</option>
+                        <option value="concept">Концепт</option>
+                        <option value="method">Метод</option>
+                        <option value="principle">Принцип</option>
+                        <option value="system">Система</option>
+                        <option value="capability">Возможность</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit">✅ Добавить</button>
+                    <button type="button" id="cancel-btn" class="secondary">❌ Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления связи -->
+    <div id="relationship-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🔗 Добавить новую связь</h3>
+            <form id="relationship-form">
+                <div class="form-group">
+                    <label for="relationship-source">Исходный концепт:</label>
+                    <select id="relationship-source" required>
+                        <option value="">Выберите концепт</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="relationship-target">Целевой концепт:</label>
+                    <select id="relationship-target" required>
+                        <option value="">Выберите концепт</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="relationship-type">Тип связи:</label>
+                    <select id="relationship-type" required>
+                        <option value="uses">использует (uses)</option>
+                        <option value="includes">включает (includes)</option>
+                        <option value="part_of">является частью (part_of)</option>
+                        <option value="related_to">связан с (related_to)</option>
+                        <option value="capability_of">возможность для (capability_of)</option>
+                        <option value="has_capability">имеет возможность (has_capability)</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit">✅ Добавить связь</button>
+                    <button type="button" id="cancel-rel-btn" class="secondary">❌ Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/graph.js"></script>
+</body>
+</html>

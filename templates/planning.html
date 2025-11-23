@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🎯 Autonomous Planning - AGI System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .external-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .external-section h2 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .source-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .api-key-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4CAF50;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            margin: 10px 0;
+        }
+
+        .enrichment-result {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+            <a href="/planning" class="active">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🎯 Autonomous Planning System</h1>
+            <p>Продвинутое управление целями и планирование действий</p>
+        </header>
+
+        <!-- System Stats -->
+        <div class="panel">
+            <h2>📊 Статус системы планирования</h2>
+            <div class="loading" id="systemStats">Загрузка статистики...</div>
+        </div>
+
+        <!-- EXTERNAL DATA INTEGRATION SECTION -->
+        <div class="external-section">
+            <h2>🌐 Внешняя интеграция данных</h2>
+            <div id="externalDataStatus">
+                <div class="loading" style="color: white;">Загрузка статуса внешней интеграции...</div>
+            </div>
+
+            <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                <button onclick="checkExternalSources()" class="info" style="background: #2196F3; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                    🔍 Проверить источники
+                </button>
+                <button onclick="forceExternalUpdate()" class="primary" style="background: #4CAF50; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                    ⚡ Обогатить знания
+                </button>
+                <button onclick="loadExternalStatus()" class="secondary" style="background: #FF9800; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                    🔄 Обновить статус
+                </button>
+            </div>
+
+            <!-- API Keys Configuration -->
+            <div style="margin-top: 20px;">
+                <h3>🔑 Настройка API ключей</h3>
+                <div class="source-card">
+                    <strong>NewsAPI ключ:</strong>
+                    <input type="text" id="newsApiKey" class="api-key-input"
+                           placeholder="Введите NewsAPI ключ (необязательно)"
+                           value="9a552e0a64e148409859d000044a1367">
+                    <button onclick="saveNewsApiKey()" style="background: #4CAF50; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                        Сохранить ключ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goal Creation Form -->
+        <div class="panel">
+            <h2>➕ Создать новую цель</h2>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalDescription">Описание цели:</label>
+                    <textarea id="goalDescription"
+                        placeholder="Опишите вашу цель (например: 'Улучшить возможности системы рассуждений')"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="goalPriority">Приоритет (1-10):</label>
+                    <input id="goalPriority" max="10" min="1" required type="number" value="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="goalDeadline">Крайний срок (опционально):</label>
+                    <input id="goalDeadline" type="date">
+                </div>
+
+                <button type="submit">✅ Создать цель</button>
+                <div class="loading" id="goalLoading" style="display: none;">Создание цели...</div>
+            </form>
+        </div>
+
+        <!-- Goals List -->
+        <div class="panel">
+            <h2>📋 Активные цели</h2>
+            <div id="goalsList">
+                <div class="loading">Загрузка целей...</div>
+            </div>
+        </div>
+
+        <!-- Planning Actions -->
+        <div class="panel">
+            <h2>🔍 Операции планирования</h2>
+            <button onclick="loadGoals()">🔄 Обновить список целей</button>
+            <button onclick="generateActionPlans()">⚡ Сгенерировать планы действий</button>
+            <button onclick="loadSystemStats()">📊 Обновить статистику</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSystemStats();
+            loadGoals();
+            // Загружаем статус внешней интеграции
+            setTimeout(loadExternalStatus, 1000);
+        });
+
+        // Handle form submission
+        document.getElementById('goalForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            createGoal();
+        });
+
+        // Load system statistics
+        async function loadSystemStats() {
+            const statsDiv = document.getElementById('systemStats');
+            try {
+                const response = await fetch('/api/planning/stats');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        displayStats(data);
+                    } else {
+                        statsDiv.innerHTML = `<div class="result-card error">Ошибка загрузки статистики: ${data.error}</div>`;
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statsDiv.innerHTML = `<div class="result-card error">Ошибка соединения: ${error.message}</div>`;
+            }
+        }
+
+        // Display system statistics
+        function displayStats(data) {
+            const statsDiv = document.getElementById('systemStats');
+            const stats = data.stats || {};
+            const resources = stats.available_resources || {};
+
+            let html = `
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">${stats.active_goals || 0}</div>
+                    <div>Активные цели</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.completed_goals || 0}</div>
+                    <div>Завершено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.failed_goals || 0}</div>
+                    <div>Провалено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.planning_history_count || 0}</div>
+                    <div>Элементов истории</div>
+                </div>
+            </div>
+
+            <h3>🖥️ Ресурсы системы</h3>
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+        `;
+
+            // Display resource bars
+            const resourceTypes = ['computation', 'memory', 'time_units'];
+            const resourceNames = {
+                'computation': 'CPU',
+                'memory': 'Память',
+                'time_units': 'Временной бюджет'
+            };
+
+            resourceTypes.forEach(resource => {
+                const value = resources[resource] || 0;
+                const percentage = Math.min(100, Math.max(0, value));
+                const barClass = percentage > 70 ? '#27ae60' : percentage > 30 ? '#f39c12' : '#e74c3c';
+
+                html += `
+                <div style="margin: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>${resourceNames[resource] || resource}</span>
+                        <span>${percentage}%</span>
+                    </div>
+                    <div style="height: 12px; background: #ecf0f1; border-radius: 6px; overflow: hidden;">
+                        <div style="height: 100%; background: ${barClass}; width: ${percentage}%; transition: width 0.3s ease;"></div>
+                    </div>
+                </div>
+            `;
+            });
+
+            html += '</div>';
+            statsDiv.innerHTML = html;
+        }
+
+        // Create new goal
+        async function createGoal() {
+            const description = document.getElementById('goalDescription').value.trim();
+            const priority = parseInt(document.getElementById('goalPriority').value);
+            const deadline = document.getElementById('goalDeadline').value;
+
+            if (!description) {
+                alert('Пожалуйста, введите описание цели');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('goalLoading').style.display = 'block';
+            document.querySelector('#goalForm button').disabled = true;
+
+            try {
+                const goalData = {
+                    description: description,
+                    priority: priority
+                };
+
+                if (deadline) {
+                    goalData.deadline = deadline;
+                }
+
+                const response = await fetch('/api/planning/create-goal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(goalData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success || data.goal_created) {
+                        alert('✅ Цель успешно создана!');
+                        document.getElementById('goalForm').reset();
+                        loadGoals(); // Refresh goals list
+                    } else {
+                        throw new Error(data.error || 'Не удалось создать цель');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка создания цели: ${error.message}`);
+            } finally {
+                document.getElementById('goalLoading').style.display = 'none';
+                document.querySelector('#goalForm button').disabled = false;
+            }
+        }
+
+        // Load goals list
+        async function loadGoals() {
+            const goalsDiv = document.getElementById('goalsList');
+            goalsDiv.innerHTML = '<div class="loading">Загрузка целей...</div>';
+
+            try {
+                const response = await fetch('/api/planning/goals');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        displayGoals(data.goals || []);
+                    } else {
+                        goalsDiv.innerHTML = `<div class="result-card error">Ошибка загрузки целей: ${data.error}</div>`;
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                goalsDiv.innerHTML = `<div class="result-card error">Ошибка соединения: ${error.message}</div>`;
+            }
+        }
+
+        // Display goals list
+        function displayGoals(goals) {
+            const goalsDiv = document.getElementById('goalsList');
+
+            if (!goals || goals.length === 0) {
+                goalsDiv.innerHTML = `
+        <div class="result-card info">
+            <h3>ℹ️ Нет активных целей</h3>
+            <p>Создайте свою первую цель, используя форму выше!</p>
+        </div>
+    `;
+                return;
+            }
+
+            let html = '';
+            goals.forEach(goal => {
+                const statusClass = goal.status === 'completed' ? 'success' :
+                    goal.status === 'failed' ? 'error' : 'info';
+                const progressPercent = Math.round((goal.progress || 0) * 100);
+                const statusText = {
+                    'active': 'Активна',
+                    'completed': 'Завершена',
+                    'failed': 'Провалена'
+                }[goal.status] || goal.status;
+
+                html += `
+        <div class="result-card ${statusClass}">
+            <h3 style="color: #2c3e50; margin-top: 0;">${goal.description}</h3>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0;">
+                <div>
+                    <strong>ID:</strong> ${goal.id}
+                </div>
+                <div>
+                    <strong>Приоритет:</strong> ${goal.priority}
+                </div>
+                <div>
+                    <strong>Статус:</strong> ${statusText}
+                </div>
+                <div>
+                    <strong>Вероятность:</strong> ${(goal.feasibility_score * 100).toFixed(1)}%
+                </div>
+            </div>
+
+            <div style="margin: 15px 0;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Прогресс:</span>
+                    <span>${progressPercent}%</span>
+                </div>
+                <div style="height: 12px; background: #ecf0f1; border-radius: 6px; overflow: hidden;">
+                    <div style="height: 100%; background: #3498db; width: ${progressPercent}%; transition: width 0.3s ease;"></div>
+                </div>
+            </div>
+
+            ${goal.created_at ? `<div><strong>Создана:</strong> ${new Date(goal.created_at).toLocaleString()}</div>` : ''}
+
+            ${goal.required_resources ? `
+                <div style="margin: 20px 0;">
+                    <strong>Требуемые ресурсы:</strong>
+                    <div style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        ${Object.entries(goal.required_resources).map(([key, value]) =>
+                    `${key}: ${value}`
+                ).join(' | ')}
+                    </div>
+                </div>
+            ` : ''}
+
+            ${goal.actions_planned && goal.actions_planned.length > 0 ? `
+                <div style="margin: 20px 0;">
+                    <h4 style="color: #2c3e50; margin-bottom: 15px;">📋 План действий (${goal.actions_planned.length} действий)</h4>
+                    ${goal.actions_planned.slice(0, 3).map((action, index) => `
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 10px 0; border-left: 3px solid #3498db;">
+                            <strong>${index + 1}. ${action.description}</strong>
+                            <div style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                                Длительность: ${action.estimated_duration} |
+                                Приоритет: ${action.priority || 'N/A'} |
+                                Статус: ${action.status}
+                            </div>
+                        </div>
+                    `).join('')}
+                    ${goal.actions_planned.length > 3 ? `
+                        <div style="text-align: center; margin: 15px 0; color: #7f8c8d;">
+                            <em>+ ещё ${goal.actions_planned.length - 3} действий</em>
+                        </div>
+                    ` : ''}
+                </div>
+            ` : goal.status === 'active' ? `
+                <div style="margin: 20px 0;">
+                    <button onclick="generateActionPlan('${goal.id}')" class="success">
+                        🎯 Сгенерировать план действий
+                    </button>
+                </div>
+            ` : ''}
+
+            ${goal.actions_planned && goal.actions_planned.length > 0 ? `
+                <div style="margin: 20px 0;">
+                    <button onclick="executePlan('${goal.id}')" class="primary">
+                        ▶️ Выполнить план
+                    </button>
+                    <button onclick="executeNextAction('${goal.id}')" class="info">
+                        ▶️ Выполнить следующее действие
+                    </button>
+                </div>
+            ` : ''}
+        </div>
+    `;
+            });
+
+            goalsDiv.innerHTML = html;
+        }
+
+        // Generate action plan for specific goal
+        async function generateActionPlan(goalId) {
+            try {
+                const response = await fetch(`/api/planning/generate-plan/${goalId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success || data.action_plan) {
+                        alert(`✅ План действий для цели ${goalId} сгенерирован!`);
+                        loadGoals(); // Refresh to show the plan
+                    } else {
+                        throw new Error(data.error || 'Не удалось сгенерировать план действий');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка генерации плана: ${error.message}`);
+            }
+        }
+
+        // Execute plan for specific goal
+        async function executePlan(goalId) {
+            if (!confirm(`Выполнить полный план для цели ${goalId}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/planning/execute-plan`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        goal_id: goalId
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success || data.execution_report) {
+                        alert(`✅ План выполнен для цели ${goalId}!`);
+                        loadGoals(); // Refresh to show updated status
+                    } else {
+                        throw new Error(data.error || 'Не удалось выполнить план');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка выполнения плана: ${error.message}`);
+            }
+        }
+
+        // Execute single action
+        async function executeNextAction(goalId) {
+            if (!confirm(`Выполнить следующее действие для цели ${goalId}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/planning/execute-plan`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        goal_id: goalId,
+                        action_index: null
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success || data.execution_report) {
+                        alert(`✅ Действие успешно выполнено!`);
+                        loadGoals(); // Refresh to show updated status
+                    } else {
+                        throw new Error(data.error || 'Не удалось выполнить действие');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка выполнения действия: ${error.message}`);
+            }
+        }
+
+        // Generate action plans for all goals
+        async function generateActionPlans() {
+            try {
+                const response = await fetch('/api/planning/goals');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.goals) {
+                        let generatedCount = 0;
+                        for (const goal of data.goals) {
+                            if (goal.status === 'active' && (!goal.actions_planned || goal.actions_planned.length === 0)) {
+                                try {
+                                    const planResponse = await fetch(`/api/planning/generate-plan/${goal.id}`);
+                                    if (planResponse.ok) {
+                                        const planData = await planResponse.json();
+                                        if (planData.success || planData.action_plan) {
+                                            generatedCount++;
+                                        }
+                                    }
+                                } catch (e) {
+                                    console.log(`Не удалось сгенерировать план для цели ${goal.id}: ${e.message}`);
+                                }
+                            }
+                        }
+                        alert(`✅ Сгенерированы планы действий для ${generatedCount} целей!`);
+                        loadGoals(); // Refresh to show the plans
+                    }
+                }
+            } catch (error) {
+                alert(`❌ Ошибка генерации планов: ${error.message}`);
+            }
+        }
+
+        // === EXTERNAL DATA INTEGRATION FUNCTIONS ===
+
+        // Load external data status
+        async function loadExternalStatus() {
+            const statusDiv = document.getElementById('externalDataStatus');
+            try {
+                const response = await fetch('/api/external/monitoring/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayExternalStatus(data);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="result-card error" style="color: white; background: rgba(255,255,255,0.1);">Ошибка загрузки статуса: ${error.message}</div>`;
+            }
+        }
+
+        // Display external data status
+        function displayExternalStatus(data) {
+            const statusDiv = document.getElementById('externalDataStatus');
+
+            const isActive = data.active ? '✅ Активен' : '❌ Неактивен';
+            const lastUpdate = data.last_update ? new Date(data.last_update).toLocaleString() : 'Никогда';
+
+            let html = `
+                <div class="result-card" style="background: rgba(255,255,255,0.1); color: white; border: none;">
+                    <h3 style="color: white; margin-top: 0;">📊 Статус внешней интеграции</h3>
+                    <div style="margin: 15px 0;">
+                        <strong>Статус мониторинга:</strong> ${isActive}<br>
+                        <strong>Интервал обновления:</strong> ${data.interval_seconds} секунд<br>
+                        <strong>Последнее обновление:</strong> ${lastUpdate}<br>
+                        <strong>История обновлений:</strong> ${data.update_history_count}
+                    </div>
+                </div>
+            `;
+
+            statusDiv.innerHTML = html;
+        }
+
+        // Check external data sources
+        async function checkExternalSources() {
+            const statusDiv = document.getElementById('externalDataStatus');
+            statusDiv.innerHTML = '<div class="loading" style="color: white;">Проверка источников данных...</div>';
+
+            try {
+                const response = await fetch('/api/external/sources');
+                if (response.ok) {
+                    const data = await response.json();
+
+                    let html = `
+                        <div class="result-card success" style="background: rgba(76, 175, 80, 0.2); color: white; border: none;">
+                            <h3 style="color: white; margin-top: 0;">🔍 Источники внешних данных</h3>
+                            <div style="margin: 15px 0;">
+                                <strong>Доступные источники:</strong> ${data.available}<br>
+                            </div>
+                            <h4 style="color: white;">Детали источников:</h4>
+                    `;
+
+                    for (const [name, source] of Object.entries(data.sources)) {
+                        const status = source.enabled ? '✅ Включен' : '❌ Отключен';
+                        const rateInfo = source.rate_limit ? `(${source.rate_limit} сек)` : '';
+                        html += `
+                            <div style="margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                                <strong>${name}:</strong> ${status} ${rateInfo}<br>
+                                ${source.description ? `<em>${source.description}</em>` : ''}
+                            </div>
+                        `;
+                    }
+
+                    html += '</div>';
+                    statusDiv.innerHTML = html;
+
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="result-card error" style="color: white; background: rgba(255,255,255,0.1);">Ошибка проверки источников: ${error.message}</div>`;
+            }
+        }
+
+        // Force external data update
+        async function forceExternalUpdate() {
+            if (!confirm('Выполнить принудительное обновление внешних данных? Это может занять несколько минут.')) {
+                return;
+            }
+
+            const statusDiv = document.getElementById('externalDataStatus');
+            statusDiv.innerHTML = '<div class="loading" style="color: white;">Выполняется обновление внешних данных...</div>';
+
+            try {
+                const response = await fetch('/api/external/monitoring/force-update', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    if (data.success) {
+                        const newRelations = data.report.new_relationships || 0;
+                        const newAttributes = data.report.new_attributes || 0;
+
+                        statusDiv.innerHTML = `
+                            <div class="enrichment-result">
+                                <h3 style="color: #2E7D32; margin-top: 0;">✅ Обновление завершено!</h3>
+                                <div style="margin: 15px 0;">
+                                    <strong>Новые отношения:</strong> ${newRelations}<br>
+                                    <strong>Новые атрибуты:</strong> ${newAttributes}<br>
+                                    <strong>Время выполнения:</strong> ${new Date(data.timestamp).toLocaleString()}
+                                </div>
+                            </div>
+                        `;
+
+                        // Обновляем основную статистику через 3 секунды
+                        setTimeout(() => {
+                            loadSystemStats();
+                            loadGoals();
+                            loadExternalStatus();
+                        }, 3000);
+
+                    } else {
+                        throw new Error(data.error || 'Неизвестная ошибка обновления');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="result-card error" style="color: white; background: rgba(255,255,255,0.1);">Ошибка обновления: ${error.message}</div>`;
+            }
+        }
+
+        // Save NewsAPI key
+        async function saveNewsApiKey() {
+            const apiKey = document.getElementById('newsApiKey').value.trim();
+            if (!apiKey) {
+                alert('Пожалуйста, введите API ключ');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/external/save-api-key', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        service: 'newsapi',
+                        api_key: apiKey
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        alert('✅ API ключ успешно сохранен!');
+                        // Обновляем статус источников
+                        checkExternalSources();
+                    } else {
+                        throw new Error(data.error || 'Не удалось сохранить ключ');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка сохранения ключа: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

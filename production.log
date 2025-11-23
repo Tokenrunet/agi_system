@@ -1,0 +1,98 @@
+2025-11-05 13:42:30,493 - AGI System - INFO - Production startup initiated at 2025-11-05 13:42:30.493559
+2025-11-05 13:42:30,498 - AGI System - ERROR - Production startup failed: expected an indented block after 'try' statement on line 11 (server.py, line 12)
+2025-11-05 13:48:32,483 - AGI System - INFO - Production startup initiated at 2025-11-05 13:48:32.483236
+2025-11-05 13:48:33,545 - AGI System - INFO - ✅ Relationship Analyzer initialized
+2025-11-05 13:48:33,580 - AGI System - INFO - ✅ Глобальный ML Analyzer инициализирован
+2025-11-05 13:48:33,608 - AGI System - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.188:5000
+2025-11-05 13:48:33,609 - AGI System - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 13:49:25,184 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:25] "GET /hybrid-analysis HTTP/1.1" 200 -
+2025-11-05 13:49:25,203 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:25] "GET /api/hybrid/status HTTP/1.1" 200 -
+2025-11-05 13:49:26,708 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:26] "GET /hybrid-analysis HTTP/1.1" 200 -
+2025-11-05 13:49:26,728 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:26] "GET /api/hybrid/status HTTP/1.1" 200 -
+2025-11-05 13:49:30,305 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:30] "GET / HTTP/1.1" 200 -
+2025-11-05 13:49:30,323 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:30] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 13:49:30,327 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:49:30] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 13:50:09,176 - AGI System - INFO - Transitive analysis found 1 potential relations
+2025-11-05 13:50:09,176 - AGI System - INFO - Symmetry analysis found 2 potential relations
+2025-11-05 13:50:09,176 - AGI System - INFO - Hierarchical analysis found 0 potential relations
+2025-11-05 13:50:09,177 - AGI System - INFO - Causal analysis found 0 potential relations
+2025-11-05 13:50:09,179 - AGI System - INFO - Pattern analysis found 17 potential relations
+2025-11-05 13:50:09,180 - AGI System - INFO - Enhanced reasoning analysis found 20 potential relations
+2025-11-05 13:50:09,180 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:50:09] "GET /api/system-health HTTP/1.1" 200 -
+2025-11-05 13:50:43,435 - AGI System - INFO - Transitive analysis found 1 potential relations
+2025-11-05 13:50:43,436 - AGI System - INFO - Symmetry analysis found 2 potential relations
+2025-11-05 13:50:43,436 - AGI System - INFO - Hierarchical analysis found 0 potential relations
+2025-11-05 13:50:43,436 - AGI System - INFO - Causal analysis found 0 potential relations
+2025-11-05 13:50:43,439 - AGI System - INFO - Pattern analysis found 17 potential relations
+2025-11-05 13:50:43,440 - AGI System - INFO - Enhanced reasoning analysis found 20 potential relations
+2025-11-05 13:50:43,440 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:50:43] "GET /api/system-health HTTP/1.1" 200 -
+2025-11-05 13:50:59,588 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:50:59] "GET /api/status HTTP/1.1" 200 -
+2025-11-05 13:51:26,945 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:51:26] "GET /api/production-metrics HTTP/1.1" 200 -
+2025-11-05 13:51:50,199 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:51:50] "[33mGET /api/system-status HTTP/1.1[0m" 404 -
+2025-11-05 13:52:24,175 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:24] "GET / HTTP/1.1" 200 -
+2025-11-05 13:52:24,197 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:24] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 13:52:24,201 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:24] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 13:52:57,296 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:57] "GET /hybrid-analysis HTTP/1.1" 200 -
+2025-11-05 13:52:57,322 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:57] "GET /api/hybrid/status HTTP/1.1" 200 -
+2025-11-05 13:52:59,875 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:52:59] "GET /ml-test HTTP/1.1" 200 -
+2025-11-05 13:53:12,962 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:53:12] "[33mGET /reasoning HTTP/1.1[0m" 404 -
+2025-11-05 13:53:14,897 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:53:14] "GET / HTTP/1.1" 200 -
+2025-11-05 13:53:14,914 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:53:14] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 13:53:14,920 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:53:14] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 13:55:37,958 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:55:37] "GET / HTTP/1.1" 200 -
+2025-11-05 13:55:37,982 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:55:37] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 13:55:38,004 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:55:38] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 13:59:13,306 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:59:13] "GET / HTTP/1.1" 200 -
+2025-11-05 13:59:13,325 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:59:13] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 13:59:13,329 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 13:59:13] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 18:14:04,033 - AGI System - INFO - Production startup initiated at 2025-11-05 18:14:04.033913
+2025-11-05 18:14:05,220 - AGI System - INFO - ✅ Relationship Analyzer initialized
+2025-11-05 18:14:05,254 - AGI System - INFO - ✅ Глобальный ML Analyzer инициализирован
+2025-11-05 18:14:05,431 - AGI System - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.188:5000
+2025-11-05 18:14:05,432 - AGI System - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 18:14:56,061 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:14:56] "GET /hybrid-analysis HTTP/1.1" 200 -
+2025-11-05 18:14:56,105 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:14:56] "GET /api/hybrid/status HTTP/1.1" 200 -
+2025-11-05 18:14:58,448 - AGI System - INFO - Hybrid analysis request: 'нейронные сети используют глубокое обучение'
+2025-11-05 18:14:58,450 - AGI System - INFO - Transitive analysis found 2 potential relations
+2025-11-05 18:14:58,451 - AGI System - INFO - Symmetry analysis found 2 potential relations
+2025-11-05 18:14:58,451 - AGI System - INFO - Hierarchical analysis found 0 potential relations
+2025-11-05 18:14:58,451 - AGI System - INFO - Causal analysis found 0 potential relations
+2025-11-05 18:14:58,454 - AGI System - INFO - Pattern analysis found 17 potential relations
+2025-11-05 18:14:58,454 - AGI System - INFO - Enhanced reasoning analysis found 21 potential relations
+2025-11-05 18:14:58,455 - AGI System - INFO - Enhanced temporal analysis found 4 potential relations
+2025-11-05 18:14:58,456 - AGI System - INFO - Counterfactual analysis generated 6 insights
+2025-11-05 18:14:58,456 - AGI System - INFO - Semantic validation analyzed 32 relationships
+2025-11-05 18:14:58,457 - AGI System - INFO - Hybrid analysis completed - Success: True
+2025-11-05 18:14:58,460 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:14:58] "POST /api/hybrid/analyze HTTP/1.1" 200 -
+2025-11-05 18:15:06,511 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:15:06] "GET / HTTP/1.1" 200 -
+2025-11-05 18:15:06,545 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:15:06] "[36mGET /static/css/graph.css HTTP/1.1[0m" 304 -
+2025-11-05 18:15:06,549 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:15:06] "[36mGET /static/js/graph.js HTTP/1.1[0m" 304 -
+2025-11-05 18:15:06,557 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:15:06] "GET /api/graph/data HTTP/1.1" 200 -
+2025-11-05 18:17:03,703 - AGI System - INFO - Production startup initiated at 2025-11-05 18:17:03.703551
+2025-11-05 18:17:04,868 - AGI System - INFO - ✅ Relationship Analyzer initialized
+2025-11-05 18:17:04,901 - AGI System - INFO - ✅ Глобальный ML Analyzer инициализирован
+2025-11-05 18:17:05,094 - AGI System - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.188:5000
+2025-11-05 18:17:05,094 - AGI System - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 18:17:17,252 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:17:17] "GET /hybrid-analysis HTTP/1.1" 200 -
+2025-11-05 18:17:17,290 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:17:17] "GET /api/hybrid/status HTTP/1.1" 200 -
+2025-11-05 18:17:20,475 - AGI System - INFO - Hybrid analysis request: 'искусственный интеллект включает машинное обучение'
+2025-11-05 18:17:20,476 - AGI System - INFO - Transitive analysis found 2 potential relations
+2025-11-05 18:17:20,477 - AGI System - INFO - Symmetry analysis found 2 potential relations
+2025-11-05 18:17:20,477 - AGI System - INFO - Hierarchical analysis found 0 potential relations
+2025-11-05 18:17:20,477 - AGI System - INFO - Causal analysis found 0 potential relations
+2025-11-05 18:17:20,481 - AGI System - INFO - Pattern analysis found 17 potential relations
+2025-11-05 18:17:20,481 - AGI System - INFO - Enhanced reasoning analysis found 21 potential relations
+2025-11-05 18:17:20,482 - AGI System - INFO - Enhanced temporal analysis found 4 potential relations
+2025-11-05 18:17:20,485 - AGI System - INFO - Counterfactual analysis generated 6 insights
+2025-11-05 18:17:20,485 - AGI System - INFO - Semantic validation analyzed 32 relationships
+2025-11-05 18:17:20,487 - AGI System - INFO - Hybrid analysis completed - Success: True
+2025-11-05 18:17:20,491 - AGI System - INFO - 127.0.0.1 - - [05/Nov/2025 18:17:20] "POST /api/hybrid/analyze HTTP/1.1" 200 -

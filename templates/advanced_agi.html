@@ -1,0 +1,1070 @@
+<!-- templates/advanced_agi.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 Advanced AGI Dashboard</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-card.success { border-left: 4px solid #28a745; }
+        .dashboard-card.warning { border-left: 4px solid #ffc107; }
+        .dashboard-card.error { border-left: 4px solid #dc3545; }
+        .dashboard-card.info { border-left: 4px solid #17a2b8; }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007bff;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .progress-bar-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #007bff;
+            transition: width 0.3s ease;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .insight-item {
+            background: #e7f3ff;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .log-entry {
+            font-size: 0.9em;
+            color: #6c757d;
+            border-bottom: 1px solid #e9ecef;
+            padding: 5px 0;
+        }
+
+        .health-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .health-good { background: #28a745; }
+        .health-warning { background: #ffc107; }
+        .health-bad { background: #dc3545; }
+
+        .action-button {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+
+        .action-button:hover { background: #5a32a3; }
+        .action-button:disabled { background: #6c757d; cursor: not-allowed; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        /* НОВЫЕ стили для AGI Core */
+        .agi-core-section {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .agi-core-section h2 { color: white; }
+        .agi-core-section button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .agi-core-section button:hover { background: #1a2530; }
+
+        .agi-result-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .agi-history-item {
+            background: #e1f0fa;
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .loading {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .success {
+            color: #28a745;
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .info {
+            color: #17a2b8;
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .warning {
+            color: #f39c12;
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        nav.navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        nav.navigation a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        nav.navigation a:hover {
+            background: #e9ecef;
+            color: #007bff;
+        }
+
+        nav.navigation a.active {
+            background: #007bff;
+            color: white;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #6c757d;
+            font-size: 1.1em;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .secondary:hover {
+            background: #5a6268;
+        }
+
+        .danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .danger:hover {
+            background: #c82333;
+        }
+
+        .result-card {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            background: #f8f9fa;
+        }
+
+        .result-card.success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+
+        .result-card.error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .result-card.info {
+            border-left-color: #17a2b8;
+            background: #d1ecf1;
+        }
+
+        .result-card.warning {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+
+        .progress-container {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar.success {
+            background: #28a745;
+        }
+
+        .progress-bar.warning {
+            background: #ffc107;
+        }
+
+        .progress-bar.error {
+            background: #dc3545;
+        }
+
+        .enhanced-list {
+            padding-left: 20px;
+        }
+
+        .enhanced-list li {
+            margin: 8px 0;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+<nav class="navigation">
+    <a href="/advanced-agi" class="active">🧠 Advanced AGI</a>
+    <a href="/">Граф знаний</a>
+    <a href="/reasoning">Reasoning Engine</a>
+    <a href="/ml-test">ML тестирование</a>
+    <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+    <a href="/planning">🎯 Планирование</a>
+</nav>
+
+        <header>
+            <h1>🔮 Advanced AGI System Dashboard</h1>
+            <p>Real-time monitoring and control of all AGI components</p>
+        </header>
+
+        <!-- AGI CORE SECTION -->
+        <div class="agi-core-section">
+            <h2>🧠 AGI Core Control</h2>
+            <div class="form-group">
+                <label for="agiTaskInput">Введите задачу для AGI Core:</label>
+                <textarea id="agiTaskInput" rows="3" placeholder="Пример: 'Анализировать текущее состояние системы и предложить оптимизации'"></textarea>
+            </div>
+            <div style="margin: 15px 0;">
+                <button onclick="processWithAGICore()" class="action-button">🧠 Выполнить через AGI Core</button>
+                <button onclick="loadAGICoreStatus()" class="action-button">🔄 Обновить статус AGI Core</button>
+                <button onclick="loadAGICoreHistory()" class="action-button">📚 История AGI Core</button>
+            </div>
+            <div id="agiCoreResults"></div>
+        </div>
+
+        <!-- System Overview -->
+        <div class="panel">
+            <h2>📊 System Overview</h2>
+            <div id="systemOverview" class="loading">Loading system overview...</div>
+        </div>
+
+        <!-- PERFORMANCE METRICS -->
+        <div class="dashboard-container">
+            <div class="panel">
+                <h3>⚡ Performance Metrics</h3>
+                <div id="performanceMetrics">Loading metrics...</div>
+            </div>
+
+            <div class="panel">
+                <h3>🏥 System Health</h3>
+                <div id="systemHealth">Loading health status...</div>
+            </div>
+
+            <div class="panel">
+                <h3>📈 Learning Progress</h3>
+                <div id="learningProgress">Loading progress...</div>
+            </div>
+        </div>
+
+        <!-- ACTIVE GOALS -->
+        <div class="panel">
+            <h2>🎯 Active Goals</h2>
+            <div id="activeGoals">Loading goals...</div>
+        </div>
+
+        <!-- SYSTEM CONTROLS -->
+        <div class="panel">
+            <h2>🎮 System Controls</h2>
+            <div style="margin: 15px 0;">
+                <button class="action-button" onclick="executeAutonomousTask()">🚀 Execute Autonomous Task</button>
+                <button class="action-button" onclick="optimizeArchitecture()">🔧 Optimize Architecture</button>
+                <button class="action-button" onclick="generateInsights()">💡 Generate Insights</button>
+                <button class="action-button" onclick="refreshOverview()">🔄 Refresh Overview</button>
+            </div>
+            <div id="controlResults"></div>
+        </div>
+
+        <!-- RECENT INSIGHTS -->
+        <div class="panel">
+            <h2>🔮 Recent Insights</h2>
+            <div id="recentInsights">Loading insights...</div>
+        </div>
+
+        <!-- OPERATION HISTORY -->
+        <div class="panel">
+            <h2>📋 Operation History</h2>
+            <div id="operationHistory">Loading history...</div>
+        </div>
+    </div>
+
+    <script>
+        // === ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ===
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemOverview();
+            loadActiveGoals();
+            loadRecentInsights();
+            loadOperationHistory();
+            loadAGICoreStatus();
+
+            // Auto-refresh every 30 seconds
+            setInterval(refreshDashboard, 30000);
+        });
+
+        // === ФУНКЦИИ AGI CORE ===
+
+        async function processWithAGICore() {
+            const task = document.getElementById('agiTaskInput').value.trim();
+            if (!task) {
+                alert('Введите задачу для AGI Core');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('agiCoreResults');
+            resultsDiv.innerHTML = '<div class="loading">🧠 Обработка через AGI Core...</div>';
+
+            try {
+                const response = await fetch('/api/agi/core/process', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: task, priority: 7 })
+                });
+
+                const data = await response.json();
+                displayAGICoreResult(data);
+
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">❌ Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        function displayAGICoreResult(data) {
+            const resultsDiv = document.getElementById('agiCoreResults');
+
+            if (!data.success) {
+                resultsDiv.innerHTML = `<div class="error">❌ Ошибка AGI Core: ${data.error}</div>`;
+                return;
+            }
+
+            const response = data.agi_response || {};
+            const intelligence = (response.system_intelligence * 100).toFixed(1);
+
+            resultsDiv.innerHTML = `
+                <div class="agi-result-card">
+                    <h3>✅ Результат AGI Core</h3>
+                    <p><strong>Задача:</strong> ${response.task}</p>
+                    <p><strong>Интеллект системы:</strong> <span style="font-weight: bold; color: #3498db;">${intelligence}%</span></p>
+                    <p><strong>План создан:</strong> ${response.plan_created ? '✅' : '❌'}</p>
+                    <p><strong>Выполнение:</strong> ${response.execution ? '✅ Успешно' : '❌ Ошибка'}</p>
+
+                    ${response.reflection ? `
+                        <div style="margin-top: 15px;">
+                            <strong>Рефлексия:</strong>
+                            <p style="margin: 5px 0;">Уровень уверенности: ${(response.reflection.confidence_level * 100).toFixed(1)}%</p>
+                            <p style="margin: 5px 0;">Адаптация: ${response.reflection.adaptive_adjustment}</p>
+                        </div>
+                    ` : ''}
+
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #bdc3c7;">
+                        Дата: ${new Date(data.timestamp).toLocaleString()}
+                    </p>
+                </div>
+            `;
+        }
+
+        async function loadAGICoreStatus() {
+            const resultsDiv = document.getElementById('agiCoreResults');
+            resultsDiv.innerHTML = '<div class="loading">🔄 Загрузка статуса AGI Core...</div>';
+
+            try {
+                const response = await fetch('/api/agi/core/status');
+                const data = await response.json();
+
+                if (data.success) {
+                    const overview = data.overview || {};
+                    const health = data.health || {};
+                    const intelligence = (overview.system_intelligence * 100).toFixed(1);
+                    const healthScore = (health.health_score * 100).toFixed(0);
+
+                    resultsDiv.innerHTML = `
+                        <div class="agi-result-card">
+                            <h3>🧠 AGI Core Status</h3>
+                            <p><strong>Интеллект системы:</strong> <span style="font-weight: bold; color: #3498db;">${intelligence}%</span></p>
+                            <p><strong>Здоровье:</strong> ${health.healthy ? '✅ Хорошее' : '❌ Проблемы'} (${healthScore}%)</p>
+                            <p><strong>Циклы обучения:</strong> ${overview.learning?.cycles || 0}</p>
+                            <p><strong>Активные цели:</strong> ${overview.goals?.active_goals || 0}</p>
+                            <p><strong>Дата запуска:</strong> ${new Date(overview.session_start).toLocaleString()}</p>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = `<div class="error">❌ Ошибка загрузки статуса: ${data.error}</div>`;
+                }
+
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">❌ Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        async function loadAGICoreHistory() {
+            const resultsDiv = document.getElementById('agiCoreResults');
+            resultsDiv.innerHTML = '<div class="loading">📚 Загрузка истории AGI Core...</div>';
+
+            try {
+                const response = await fetch('/api/agi/core/history?limit=5');
+                const data = await response.json();
+
+                if (data.success && data.history.length > 0) {
+                    let html = '<h3>📚 История операций AGI Core</h3>';
+                    data.history.forEach(item => {
+                        const task = item.task || 'Неизвестная задача';
+                        const success = item.execution?.success ? '✅' : '❌';
+                        const confidence = item.reflection?.confidence_level ? (item.reflection.confidence_level * 100).toFixed(1) : 'N/A';
+                        const date = new Date(item.timestamp).toLocaleString();
+
+                        html += `
+                            <div class="agi-history-item">
+                                <p><strong>${success} ${task.substring(0, 60) + (task.length > 60 ? '...' : '')}</strong></p>
+                                <p style="font-size: 0.9em; color: #7f8c8d;">Уверенность: ${confidence}% | ${date}</p>
+                            </div>
+                        `;
+                    });
+                    resultsDiv.innerHTML = html;
+                } else {
+                    resultsDiv.innerHTML = '<div class="agi-result-card"><p>📚 История пуста</p></div>';
+                }
+
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">❌ Ошибка загрузки истории: ${error.message}</div>`;
+            }
+        }
+
+        // === ОСТАЛЬНЫЕ ФУНКЦИИ ===
+        // Refresh entire dashboard
+        function refreshDashboard() {
+            loadSystemOverview();
+            loadActiveGoals();
+            loadRecentInsights();
+            loadOperationHistory();
+        }
+
+        // Load system overview
+        async function loadSystemOverview() {
+            const overviewDiv = document.getElementById('systemOverview');
+            try {
+                const response = await fetch('/api/agi/overview');
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySystemOverview(data);
+                } else {
+                    overviewDiv.innerHTML = `<div class="error">Error loading overview: ${response.status}</div>`;
+                }
+            } catch (error) {
+                overviewDiv.innerHTML = `<div class="error">Connection error: ${error.message}</div>`;
+            }
+        }
+
+        // Display system overview
+        function displaySystemOverview(data) {
+            const overviewDiv = document.getElementById('systemOverview');
+
+            const status = data.system_status || {};
+            const metrics = data.performance_metrics || {};
+            const integration = data.integration_status || {};
+            const learning = data.learning_progress || {};
+
+            const intelligenceLevel = (data.system_intelligence * 100).toFixed(1);
+
+            overviewDiv.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${intelligenceLevel}%</div>
+                        <div>System Intelligence</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${status.active_components ? status.active_components.length : 0}</div>
+                        <div>Active Components</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${metrics.active_goals || 0}</div>
+                        <div>Active Goals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${learning.learning_cycles || 0}</div>
+                        <div>Learning Cycles</div>
+                    </div>
+                </div>
+
+                <p><strong>Last Updated:</strong> ${new Date(data.timestamp).toLocaleString()}</p>
+            `;
+        }
+
+        // Load performance metrics
+        async function loadPerformanceMetrics() {
+            const metricsDiv = document.getElementById('performanceMetrics');
+            try {
+                const response = await fetch('/api/agi/overview');
+                if (response.ok) {
+                    const data = await response.json();
+                    const metrics = data.performance_metrics || {};
+                    displayPerformanceMetrics(metrics);
+                }
+            } catch (error) {
+                metricsDiv.innerHTML = `<div class="error">Error loading metrics: ${error.message}</div>`;
+            }
+        }
+
+        // Display performance metrics
+        function displayPerformanceMetrics(metrics) {
+            const metricsDiv = document.getElementById('performanceMetrics');
+
+            metricsDiv.innerHTML = `
+                <div style="margin: 10px 0;">
+                    <div><strong>ML Accuracy:</strong> ${(metrics.ml_accuracy * 100).toFixed(1)}%</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${(metrics.ml_accuracy * 100)}%"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 10px 0;">
+                    <div><strong>Reasoning Relations:</strong> ${metrics.reasoning_relations || 0}</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${Math.min(100, (metrics.reasoning_relations || 0) / 2)}%"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 10px 0;">
+                    <div><strong>Active Goals:</strong> ${metrics.active_goals || 0}</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${Math.min(100, (metrics.active_goals || 0) * 10)}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load system health
+        async function loadSystemHealth() {
+            const healthDiv = document.getElementById('systemHealth');
+            try {
+                const response = await fetch('/api/agi/diagnostics');
+                if (response.ok) {
+                    const data = await response.json();
+                    const health = data.component_health || {};
+                    displaySystemHealth(health);
+                }
+            } catch (error) {
+                healthDiv.innerHTML = `<div class="error">Error loading health: ${error.message}</div>`;
+            }
+        }
+
+        // Display system health
+        function displaySystemHealth(health) {
+            const healthDiv = document.getElementById('systemHealth');
+
+            let html = '<div style="margin: 10px 0;">';
+
+            for (const [component, status] of Object.entries(health)) {
+                const isHealthy = status === 'healthy';
+                const indicatorClass = isHealthy ? 'health-good' : 'health-bad';
+
+                html += `
+                    <div style="margin: 8px 0;">
+                        <span class="health-indicator ${indicatorClass}"></span>
+                        <strong>${component.replace('_', ' ')}</strong>:
+                        <span style="color: ${isHealthy ? '#28a745' : '#dc3545'};">
+                            ${status}
+                        </span>
+                    </div>
+                `;
+            }
+
+            html += '</div>';
+            healthDiv.innerHTML = html;
+        }
+
+        // Load learning progress
+        async function loadLearningProgress() {
+            const progressDiv = document.getElementById('learningProgress');
+            try {
+                const response = await fetch('/api/agi/overview');
+                if (response.ok) {
+                    const data = await response.json();
+                    const learning = data.learning_progress || {};
+                    displayLearningProgress(learning);
+                }
+            } catch (error) {
+                progressDiv.innerHTML = `<div class="error">Error loading progress: ${error.message}</div>`;
+            }
+        }
+
+        // Display learning progress
+        function displayLearningProgress(learning) {
+            const progressDiv = document.getElementById('learningProgress');
+
+            const cycles = learning.learning_cycles || 0;
+            const history = learning.improvement_history || 0;
+            const rate = learning.current_learning_rate || 0;
+
+            progressDiv.innerHTML = `
+                <div style="margin: 10px 0;">
+                    <div><strong>Learning Cycles:</strong> ${cycles}</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${Math.min(100, cycles * 5)}%"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 10px 0;">
+                    <div><strong>History Items:</strong> ${history}</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${Math.min(100, history * 2)}%"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 10px 0;">
+                    <div><strong>Learning Rate:</strong> ${(rate * 100).toFixed(2)}%</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${rate * 100}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load active goals
+        async function loadActiveGoals() {
+            const goalsDiv = document.getElementById('activeGoals');
+            try {
+                const response = await fetch('/api/agi/overview');
+                if (response.ok) {
+                    const data = await response.json();
+                    const goals = data.active_goals || [];
+                    displayActiveGoals(goals);
+                }
+            } catch (error) {
+                goalsDiv.innerHTML = `<div class="error">Error loading goals: ${error.message}</div>`;
+            }
+        }
+
+        // Display active goals
+        function displayActiveGoals(goals) {
+            const goalsDiv = document.getElementById('activeGoals');
+
+            if (!goals || goals.length === 0) {
+                goalsDiv.innerHTML = '<div class="info">No active goals</div>';
+                return;
+            }
+
+            let html = '<div style="margin-top: 10px;">';
+
+            goals.forEach(goal => {
+                const progress = (goal.progress * 100).toFixed(1);
+                const statusColors = {
+                    'active': '#007bff',
+                    'partially_completed': '#ffc107',
+                    'completed': '#28a745',
+                    'failed': '#dc3545'
+                };
+
+                html += `
+                    <div class="task-item">
+                        <div><strong>${goal.description}</strong></div>
+                        <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                            <span>Status: <span style="color: ${statusColors[goal.status] || '#6c757d'};">${goal.status}</span></span>
+                            <span>Priority: ${goal.priority}</span>
+                        </div>
+                        <div>Progress: ${progress}%</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: ${progress}%; background: ${statusColors[goal.status] || '#007bff'};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            goalsDiv.innerHTML = html;
+        }
+
+        // Execute autonomous task
+        async function executeAutonomousTask() {
+            const task = prompt('Enter task description:', 'Analyze system performance and suggest improvements');
+            if (!task) return;
+
+            const resultsDiv = document.getElementById('controlResults');
+            resultsDiv.innerHTML = '<div class="loading">Executing autonomous task...</div>';
+
+            try {
+                const response = await fetch('/api/agi/execute-task', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        task: task,
+                        priority: 7
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayTaskResult(data);
+                    refreshDashboard(); // Обновляем все данные
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">Task execution failed: ${error.message}</div>`;
+            }
+        }
+
+        // Display task result
+        function displayTaskResult(result) {
+            const resultsDiv = document.getElementById('controlResults');
+
+            const success = result.success ? '✅' : '❌';
+            resultsDiv.innerHTML = `
+                <div class="task-item" style="border-left: 4px solid ${result.success ? '#28a745' : '#dc3545'};">
+                    <h4>${success} Task Execution Result</h4>
+                    <p><strong>Task:</strong> ${result.description}</p>
+                    <p><strong>Success:</strong> ${result.success ? 'Yes' : 'No'}</p>
+                    ${result.message ? `<p><strong>Message:</strong> ${result.message}</p>` : ''}
+                    ${result.error ? `<p><strong>Error:</strong> ${result.error}</p>` : ''}
+                    <p><strong>Components Involved:</strong> ${result.components_involved ? result.components_involved.join(', ') : 'None'}</p>
+                    <p><strong>Timestamp:</strong> ${new Date(result.created_at).toLocaleString()}</p>
+                </div>
+            `;
+        }
+
+        // Optimize architecture
+        async function optimizeArchitecture() {
+            if (!confirm('Optimize system architecture? This may take several minutes.')) {
+                return;
+            }
+
+            const resultsDiv = document.getElementById('controlResults');
+            resultsDiv.innerHTML = '<div class="loading">Optimizing system architecture...</div>';
+
+            try {
+                const response = await fetch('/api/agi/optimize-architecture', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayOptimizationResult(data);
+                    refreshDashboard(); // Обновляем все данные
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">Optimization failed: ${error.message}</div>`;
+            }
+        }
+
+        // Display optimization result
+        function displayOptimizationResult(result) {
+            const resultsDiv = document.getElementById('controlResults');
+
+            const success = result.success ? '✅' : '❌';
+            resultsDiv.innerHTML = `
+                <div class="task-item" style="border-left: 4px solid ${result.success ? '#28a745' : '#dc3545'};">
+                    <h4>${success} Architecture Optimization</h4>
+                    <p><strong>Success:</strong> ${result.success ? 'Yes' : 'No'}</p>
+                    ${result.message ? `<p><strong>Message:</strong> ${result.message}</p>` : ''}
+                    ${result.error ? `<p><strong>Error:</strong> ${result.error}</p>` : ''}
+
+                    ${result.changes_made && result.changes_made.length > 0 ? `
+                        <p><strong>Changes Applied:</strong></p>
+                        <ul>
+                            ${result.changes_made.map(change =>
+                                `<li>${change.component}: ${change.change_type}</li>`
+                            ).join('')}
+                        </ul>
+                    ` : ''}
+
+                    ${result.performance_impact ? `
+                        <p><strong>Performance Impact:</strong> ${result.performance_impact.performance_improvement || 0}% improvement</p>
+                    ` : ''}
+
+                    <p><strong>Timestamp:</strong> ${new Date(result.timestamp).toLocaleString()}</p>
+                </div>
+            `;
+        }
+
+        // Generate insights
+        async function generateInsights() {
+            const resultsDiv = document.getElementById('controlResults');
+            resultsDiv.innerHTML = '<div class="loading">Generating integrated insights...</div>';
+
+            try {
+                const response = await fetch('/api/agi/generate-insights');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayInsightsResult(data);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">Insight generation failed: ${error.message}</div>`;
+            }
+        }
+
+        // Display insights result
+        function displayInsightsResult(result) {
+            const resultsDiv = document.getElementById('controlResults');
+
+            resultsDiv.innerHTML = `
+                <div class="insight-item">
+                    <h4>💡 Generated Insights</h4>
+                    <p><strong>Synthesis Quality:</strong> ${(result.synthesis_quality * 100).toFixed(1)}%</p>
+                    <p><strong>Sources:</strong> ${result.sources ? result.sources.join(', ') : 'None'}</p>
+                    <p><strong>Timestamp:</strong> ${new Date(result.timestamp).toLocaleString()}</p>
+
+                    ${result.insights && result.insights.length > 0 ? `
+                        <p><strong>Key Insights:</strong></p>
+                        <ul>
+                            ${result.insights.map(insight =>
+                                `<li>${insight.description} (confidence: ${(insight.confidence * 100).toFixed(1)}%)</li>`
+                            ).join('')}
+                        </ul>
+                    ` : '<p>No insights generated</p>'}
+                </div>
+            `;
+        }
+
+        // Refresh overview
+        function refreshOverview() {
+            document.getElementById('controlResults').innerHTML = '<div class="loading">Refreshing dashboard...</div>';
+            refreshDashboard();
+            setTimeout(() => {
+                document.getElementById('controlResults').innerHTML = '<div class="info">Dashboard refreshed successfully</div>';
+            }, 1000);
+        }
+
+        // Load recent insights
+        async function loadRecentInsights() {
+            const insightsDiv = document.getElementById('recentInsights');
+            try {
+                const response = await fetch('/api/agi/generate-insights');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayRecentInsights(data);
+                }
+            } catch (error) {
+                insightsDiv.innerHTML = `<div class="error">Error loading insights: ${error.message}</div>`;
+            }
+        }
+
+        // Display recent insights
+        function displayRecentInsights(data) {
+            const insightsDiv = document.getElementById('recentInsights');
+
+            if (!data.insights || data.insights.length === 0) {
+                insightsDiv.innerHTML = '<div class="info">No recent insights</div>';
+                return;
+            }
+
+            let html = '<div style="margin-top: 10px;">';
+
+            data.insights.slice(0, 5).forEach((insight, index) => {
+                const confidence = (insight.confidence * 100).toFixed(1);
+                html += `
+                    <div class="insight-item">
+                        <div><strong>Insight ${index + 1}:</strong> ${insight.description}</div>
+                        <div style="margin-top: 5px; font-size: 0.9em; color: #6c757d;">
+                            Confidence: ${confidence}% | Type: ${insight.type || 'general'}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (data.insights.length > 5) {
+                html += `<div class="info" style="margin-top: 10px;">+ ${data.insights.length - 5} more insights</div>`;
+            }
+
+            html += '</div>';
+            insightsDiv.innerHTML = html;
+        }
+
+        // Load operation history
+        async function loadOperationHistory() {
+            const historyDiv = document.getElementById('operationHistory');
+            try {
+                const response = await fetch('/api/agi/history?limit=10');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayOperationHistory(data.history || []);
+                }
+            } catch (error) {
+                historyDiv.innerHTML = `<div class="error">Error loading history: ${error.message}</div>`;
+            }
+        }
+
+        // Display operation history
+        function displayOperationHistory(history) {
+            const historyDiv = document.getElementById('operationHistory');
+
+            if (!history || history.length === 0) {
+                historyDiv.innerHTML = '<div class="info">No operation history</div>';
+                return;
+            }
+
+            let html = '<div style="margin-top: 10px;">';
+
+            history.slice(0, 10).forEach(entry => {
+                const timestamp = new Date(entry.timestamp).toLocaleString();
+                html += `
+                    <div class="log-entry">
+                        <strong>[${timestamp}]</strong> ${entry.operation_type}
+                        ${entry.details && entry.details.success !== undefined ?
+                            ` - ${entry.details.success ? '✅' : '❌'}` : ''}
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            historyDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

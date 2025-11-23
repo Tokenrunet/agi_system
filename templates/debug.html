@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🔧 AGI System Debug Panel</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning">Reasoning Engine</a>
+            <a href="/ml-test">ML тестирование</a>
+            <a href="/hybrid-analysis">🧠 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🔧 Панель отладки AGI System</h1>
+            <p>Тестирование и диагностика компонентов системы</p>
+        </header>
+
+        <div class="panel">
+            <h2>📡 Тест соединения с API</h2>
+            <button onclick="testAPI()">📡 Базовый API тест</button>
+            <button onclick="testReasoningAPI()">🧠 Reasoning API тест</button>
+            <div id="api-result" class="result-card info" style="margin-top: 15px;">Ожидание теста...</div>
+        </div>
+
+        <div class="panel">
+            <h2>📊 Тест данных графа</h2>
+            <button onclick="loadGraphData()">📊 Загрузить данные графа</button>
+            <div id="graph-result" class="result-card info" style="margin-top: 15px;">Ожидание теста...</div>
+        </div>
+
+        <div class="panel">
+            <h2>🧠 Тест рассуждений</h2>
+            <button onclick="manualReasoning()">🧠 Запустить Reasoning</button>
+            <div id="reasoning-result" class="result-card info" style="margin-top: 15px;">Ожидание теста...</div>
+        </div>
+
+        <div class="panel">
+            <h2>⚙️ Дополнительные тесты</h2>
+            <button onclick="testAllComponents()">🔄 Тест всех компонентов</button>
+            <button onclick="clearResults()" class="secondary">🗑️ Очистить результаты</button>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = "agi_C_mF9MEluIabYnGlH9bl9cgL7_iXfYD7u4Rfsx30GfE";
+
+        async function testAPI() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                document.getElementById('api-result').innerHTML =
+                    `<h4>✅ Базовый API тест</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px;">${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('api-result').className = 'result-card success';
+            } catch (error) {
+                document.getElementById('api-result').innerHTML =
+                    `<h4>❌ Ошибка API</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px; color: #e74c3c;">${error}</pre>`;
+                document.getElementById('api-result').className = 'result-card error';
+            }
+        }
+
+        async function testReasoningAPI() {
+            try {
+                const response = await fetch('/api/reasoning/stats', {
+                    headers: { 'X-API-Key': API_KEY }
+                });
+                const data = await response.json();
+                document.getElementById('api-result').innerHTML =
+                    `<h4>✅ Reasoning API тест</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px;">${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('api-result').className = 'result-card success';
+            } catch (error) {
+                document.getElementById('api-result').innerHTML =
+                    `<h4>❌ Ошибка Reasoning API</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px; color: #e74c3c;">${error}</pre>`;
+                document.getElementById('api-result').className = 'result-card error';
+            }
+        }
+
+        async function loadGraphData() {
+            try {
+                const response = await fetch('/api/graph/data');
+                const data = await response.json();
+                document.getElementById('graph-result').innerHTML =
+                    `<h4>✅ Данные графа</h4><p>Узлы: ${data.nodes.length}, Связи: ${data.links.length}</p><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px;">Узлы: ${data.nodes.map(n => n.id).join(', ')}</pre>`;
+                document.getElementById('graph-result').className = 'result-card success';
+            } catch (error) {
+                document.getElementById('graph-result').innerHTML =
+                    `<h4>❌ Ошибка загрузки графа</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px; color: #e74c3c;">${error}</pre>`;
+                document.getElementById('graph-result').className = 'result-card error';
+            }
+        }
+
+        async function manualReasoning() {
+            try {
+                const response = await fetch('/api/reasoning/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': API_KEY
+                    }
+                });
+                const data = await response.json();
+                document.getElementById('reasoning-result').innerHTML =
+                    `<h4>✅ Рассуждения</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px;">${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('reasoning-result').className = 'result-card success';
+            } catch (error) {
+                document.getElementById('reasoning-result').innerHTML =
+                    `<h4>❌ Ошибка рассуждений</h4><pre style="white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px; color: #e74c3c;">${error}</pre>`;
+                document.getElementById('reasoning-result').className = 'result-card error';
+            }
+        }
+
+        async function testAllComponents() {
+            const resultsDiv = document.getElementById('reasoning-result');
+            resultsDiv.innerHTML = '<div class="loading">Тестирование всех компонентов...</div>';
+            resultsDiv.className = 'result-card info';
+
+            try {
+                // Тест 1: Статус API
+                const statusResponse = await fetch('/api/status');
+                const statusData = await statusResponse.json();
+
+                // Тест 2: Статус Reasoning
+                const reasoningResponse = await fetch('/api/reasoning/stats');
+                const reasoningData = await reasoningResponse.json();
+
+                // Тест 3: Данные графа
+                const graphResponse = await fetch('/api/graph/data');
+                const graphData = await graphResponse.json();
+
+                // Тест 4: Статус ML
+                const mlResponse = await fetch('/api/ml/status');
+                const mlData = await mlResponse.json();
+
+                resultsDiv.innerHTML = `
+                    <h4>✅ Все компоненты протестированы</h4>
+                    <div style="margin-top: 20px;">
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 10px 0;">
+                            <strong>📡 API статус:</strong> ${statusData.status === 'healthy' ? '✅ Работает' : '❌ Проблемы'}
+                        </div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 10px 0;">
+                            <strong>🧠 Reasoning:</strong> ${reasoningData.success ? '✅ Доступен' : '❌ Недоступен'}
+                        </div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 10px 0;">
+                            <strong>📊 Граф:</strong> ${graphData.nodes.length} узлов, ${graphData.links.length} связей
+                        </div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 10px 0;">
+                            <strong>🤖 ML статус:</strong> ${mlData.model_trained ? '✅ Обучена' : '❌ Не обучена'}
+                        </div>
+                    </div>
+                `;
+                resultsDiv.className = 'result-card success';
+
+            } catch (error) {
+                resultsDiv.innerHTML = `<h4>❌ Ошибка тестирования</h4><p>${error.message}</p>`;
+                resultsDiv.className = 'result-card error';
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('api-result').innerHTML = 'Ожидание теста...';
+            document.getElementById('api-result').className = 'result-card info';
+
+            document.getElementById('graph-result').innerHTML = 'Ожидание теста...';
+            document.getElementById('graph-result').className = 'result-card info';
+
+            document.getElementById('reasoning-result').innerHTML = 'Ожидание теста...';
+            document.getElementById('reasoning-result').className = 'result-card info';
+        }
+    </script>
+</body>
+</html>

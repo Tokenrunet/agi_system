@@ -1,0 +1,583 @@
+<!-- templates/reasoning.html (ОБНОВЛЕНИЕ) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 Enhanced Reasoning Engine - AGI System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        /* Новые стили для прорывного интерфейса */
+        .enhanced-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .reasoning-step {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .confidence-high { border-left-color: #27ae60; }
+        .confidence-medium { border-left-color: #f39c12; }
+        .confidence-low { border-left-color: #e74c3c; }
+
+        .explanation-card {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .meta-insight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navigation">
+            <a href="/advanced-agi">🧠 Advanced AGI</a>
+            <a href="/">Граф знаний</a>
+            <a href="/reasoning" class="active">🧠 Reasoning Engine</a>
+            <a href="/ml-test">🤖 ML тестирование</a>
+            <a href="/hybrid-analysis">🤝 Гибридный анализ</a>
+            <a href="/planning">🎯 Планирование</a>
+        </nav>
+
+        <header>
+            <h1>🔮 Enhanced Reasoning Engine Dashboard</h1>
+            <p>Прорывные рассуждающие способности с объяснениями и саморефлексией</p>
+        </header>
+
+        <!-- Enhanced Reasoning Section -->
+        <div class="enhanced-section">
+            <h2>🚀 Прорывной анализ рассуждений</h2>
+            <div class="form-group">
+                <label for="enhancedQuery">Введите сложный запрос для анализа:</label>
+                <textarea id="enhancedQuery" class="form-control" rows="3"
+                         placeholder="Пример: 'Как машинное обучение связано с искусственным интеллектом и какие контрфактические сценарии возможны, если бы развитие пошло другим путем?'"></textarea>
+            </div>
+            <button id="enhancedAnalyzeBtn" class="btn btn-primary" onclick="runEnhancedAnalysis()">
+                🔍 Запустить прорывной анализ
+            </button>
+            <div id="enhancedLoading" class="loading" style="display: none; color: white;">
+                🚀 Выполняем прорывной анализ... (это может занять 30-60 секунд)
+            </div>
+        </div>
+
+        <!-- Enhanced Results -->
+        <div class="panel">
+            <h2>🎯 Результаты прорывного анализа</h2>
+            <div id="enhancedResults"></div>
+        </div>
+
+        <!-- System Stats -->
+        <div class="panel">
+            <h2>📊 Статистика системы</h2>
+            <div id="systemStats" class="loading">Загрузка статистики...</div>
+        </div>
+
+        <!-- Analysis Controls -->
+        <div class="panel">
+            <h2>🔍 Запуск анализа</h2>
+            <button id="transitiveBtn" onclick="runAnalysis('transitive')">🔁 Транзитивный анализ</button>
+            <button id="completeBtn" onclick="runAnalysis('complete')">🎯 Полный анализ</button>
+            <div id="loading" class="loading" style="display: none;">Анализируем... пожалуйста, подождите</div>
+        </div>
+
+        <!-- Results Display -->
+        <div class="panel">
+            <h2>📈 Результаты анализа</h2>
+            <div id="results"></div>
+        </div>
+
+        <!-- Capabilities -->
+        <div class="panel">
+            <h2>⚡ Текущие возможности</h2>
+            <div id="capabilities" class="loading">Загрузка возможностей...</div>
+        </div>
+    </div>
+
+    <script>
+        // Загрузка статистики при инициализации
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemStats();
+            loadCapabilities();
+        });
+
+        // Загрузка статистики прорывного движка
+        async function loadSystemStats() {
+            const statsDiv = document.getElementById('systemStats');
+            try {
+                // Сначала пробуем загрузить статистику прорывного движка
+                let response = await fetch('/api/reasoning/enhanced-stats');
+                let isEnhanced = true;
+
+                if (!response.ok) {
+                    // Если нет прорывного движка, используем старый
+                    response = await fetch('/api/reasoning/stats');
+                    isEnhanced = false;
+                }
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        displayEnhancedStats(data, isEnhanced);
+                    } else {
+                        statsDiv.innerHTML = `<div class="result-card error"><h4>Ошибка загрузки статистики</h4><p>${data.error}</p></div>`;
+                    }
+                } else {
+                    statsDiv.innerHTML = `<div class="result-card error"><h4>Ошибка HTTP</h4><p>Статус: ${response.status}</p></div>`;
+                }
+            } catch (error) {
+                statsDiv.innerHTML = `<div class="result-card error"><h4>Ошибка соединения</h4><p>${error.message}</p></div>`;
+            }
+        }
+
+        // Отображение расширенной статистики
+        function displayEnhancedStats(data, isEnhanced) {
+            const statsDiv = document.getElementById('systemStats');
+
+            const enhancedBadge = isEnhanced ?
+                '<span style="background: #9b59b6; color: white; padding: 2px 8px; border-radius: 12px; margin-left: 10px;">ПРОРЫВ</span>' :
+                '<span style="background: #7f8c8d; color: white; padding: 2px 8px; border-radius: 12px; margin-left: 10px;">БАЗОВЫЙ</span>';
+
+            statsDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">📊 Статистика системы ${enhancedBadge}</h3>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${data.test_potential_relations || 0}</div>
+                        <div>Потенциальных связей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${(data.confidence_threshold * 100).toFixed(0)}%</div>
+                        <div>Порог уверенности</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.reasoning_capabilities ? data.reasoning_capabilities.length : 0}</div>
+                        <div>Возможностей</div>
+                    </div>
+                    ${isEnhanced ? `
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div>Уровней интеллекта</div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                ${isEnhanced ? `
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <h4>🌟 Прорывные возможности:</h4>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>🧠 Объяснения каждого шага рассуждений</li>
+                            <li>🔮 Контрфактические сценарии</li>
+                            <li>🎨 Абстрактное мышление</li>
+                            <li>🤝 Аналогии и метафоры</li>
+                            <li>💡 Креативные решения</li>
+                            <li>🔍 Мета-рассуждения</li>
+                            <li>🔄 Саморефлексия</li>
+                        </ul>
+                    </div>
+                ` : `
+                    <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <h4>🚀 Доступен прорывной движок!</h4>
+                        <p>Обновите систему для доступа к расширенным возможностям рассуждений</p>
+                    </div>
+                `}
+            `;
+        }
+
+        // Запуск прорывного анализа
+        async function runEnhancedAnalysis() {
+            const query = document.getElementById('enhancedQuery').value.trim();
+            if (!query) {
+                alert('Пожалуйста, введите запрос для анализа');
+                return;
+            }
+
+            // Disable button and show loading
+            const analyzeBtn = document.getElementById('enhancedAnalyzeBtn');
+            const loadingDiv = document.getElementById('enhancedLoading');
+            const resultsDiv = document.getElementById('enhancedResults');
+
+            analyzeBtn.disabled = true;
+            loadingDiv.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/reasoning/enhanced-analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        context: {
+                            timestamp: new Date().toISOString(),
+                            user_level: 'advanced'
+                        }
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayEnhancedResults(data);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ Прорывной анализ не удался</h3>
+                        <p style="color: #2c3e50;">Ошибка: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                analyzeBtn.disabled = false;
+                loadingDiv.style.display = 'none';
+            }
+        }
+
+        // Отображение результатов прорывного анализа
+        function displayEnhancedResults(data) {
+            const resultsDiv = document.getElementById('enhancedResults');
+
+            if (!data.success) {
+                resultsDiv.innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ Ошибка анализа</h3>
+                        <p style="color: #2c3e50;">Ошибка: ${data.error || 'Произошла неизвестная ошибка'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const results = data.analysis_results || {};
+            const steps = results.reasoning_steps || [];
+            const explanations = results.explanations || [];
+            const metaInsights = results.meta_insights || {};
+            const confidenceAnalysis = results.confidence_analysis || {};
+
+            let html = `
+                <div class="result-card success">
+                    <h3 style="color: #2c3e50; margin-top: 0;">🎯 Результаты прорывного анализа</h3>
+                    <p><strong>Запрос:</strong> ${results.query || 'Не указан'}</p>
+                    <p><strong>Время выполнения:</strong> ${new Date(results.timestamp).toLocaleString()}</p>
+                    <p><strong>Общая уверенность:</strong> <span style="font-weight: bold; font-size: 1.2em;">${(confidenceAnalysis.overall_confidence * 100 || 0).toFixed(1)}%</span></p>
+                </div>
+            `;
+
+            // Отображение шагов рассуждений с объяснениями
+            if (steps.length > 0) {
+                html += `<h3 style="color: #2c3e50; margin: 30px 0 20px 0;">📋 Шаги рассуждений (${steps.length})</h3>`;
+
+                steps.forEach((step, index) => {
+                    const confidence = step.confidence || 0;
+                    const confidenceClass = confidence >= 0.9 ? 'confidence-high' :
+                                         confidence >= 0.7 ? 'confidence-medium' : 'confidence-low';
+
+                    html += `
+                        <div class="reasoning-step ${confidenceClass}">
+                            <h4 style="margin-top: 0; color: #2c3e50;">
+                                Шаг ${index + 1}: ${step.reasoning_type.value || step.reasoning_type}
+                            </h4>
+
+                            <div style="margin: 15px 0;">
+                                <p style="margin: 5px 0;"><strong>Входные факты:</strong></p>
+                                <ul style="margin: 5px 0 15px 20px;">
+                                    ${step.input_facts.map(fact => `<li>${fact}</li>`).join('')}
+                                </ul>
+
+                                <p style="margin: 5px 0;"><strong>Вывод:</strong> ${step.conclusion}</p>
+                                <p style="margin: 5px 0;"><strong>Уверенность:</strong> ${(confidence * 100).toFixed(1)}%</p>
+                            </div>
+
+                            <div class="explanation-card">
+                                <p style="margin: 0;"><strong>🧠 Объяснение:</strong> ${step.explanation}</p>
+                            </div>
+
+                            ${step.supporting_evidence && step.supporting_evidence.length > 0 ? `
+                                <div style="margin: 10px 0; font-size: 0.9em; color: #6c757d;">
+                                    <strong>Доказательства:</strong> ${step.supporting_evidence.join(' | ')}
+                                </div>
+                            ` : ''}
+
+                            ${step.alternative_paths && step.alternative_paths.length > 0 ? `
+                                <div style="margin: 10px 0; font-size: 0.9em; color: #6c757d;">
+                                    <strong>Альтернативные пути:</strong> ${step.alternative_paths.join(' | ')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            // Отображение объяснений
+            if (explanations.length > 0) {
+                html += `<h3 style="color: #2c3e50; margin: 30px 0 20px 0;">💡 Объяснения и инсайты (${explanations.length})</h3>`;
+
+                explanations.forEach((explanation, index) => {
+                    html += `
+                        <div class="explanation-card">
+                            <h4 style="margin-top: 0; color: #2c3e50;">Инсайт ${index + 1}</h4>
+                            <p style="margin: 5px 0;"><strong>Тип:</strong> ${explanation.type || 'Общий'}</p>
+                            ${explanation.chain ? `<p style="margin: 5px 0;"><strong>Цепочка:</strong> ${explanation.chain}</p>` : ''}
+                            ${explanation.pattern ? `<p style="margin: 5px 0;"><strong>Паттерн:</strong> ${explanation.pattern}</p>` : ''}
+                            ${explanation.insight ? `<p style="margin: 5px 0;"><strong>Инсайт:</strong> ${explanation.insight}</p>` : ''}
+                            ${explanation.confidence ? `<p style="margin: 5px 0;"><strong>Уверенность:</strong> ${(explanation.confidence * 100).toFixed(1)}%</p>` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            // Отображение мета-инсайтов
+            if (Object.keys(metaInsights).length > 0) {
+                html += `<h3 style="color: #2c3e50; margin: 30px 0 20px 0;">🔍 Мета-анализ</h3>`;
+
+                html += `
+                    <div class="meta-insight">
+                        <h4 style="margin-top: 0; color: #2c3e50;">Мета-инсайты системы</h4>
+                        ${metaInsights.logical_consistency !== undefined ? `
+                            <p style="margin: 5px 0;"><strong>Логическая согласованность:</strong> ${(metaInsights.logical_consistency * 100).toFixed(1)}%</p>
+                        ` : ''}
+                        ${metaInsights.explanation_quality !== undefined ? `
+                            <p style="margin: 5px 0;"><strong>Качество объяснений:</strong> ${(metaInsights.explanation_quality * 100).toFixed(1)}%</p>
+                        ` : ''}
+                        ${metaInsights.computational_efficiency !== undefined ? `
+                            <p style="margin: 5px 0;"><strong>Вычислительная эффективность:</strong> ${metaInsights.computational_efficiency}</p>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Анализ уверенности
+            if (Object.keys(confidenceAnalysis).length > 0) {
+                html += `<h3 style="color: #2c3e50; margin: 30px 0 20px 0;">📊 Анализ уверенности</h3>`;
+
+                const qualityColors = {
+                    'excellent': '#27ae60',
+                    'good': '#3498db',
+                    'acceptable': '#f39c12',
+                    'needs_improvement': '#e74c3c'
+                };
+
+                html += `
+                    <div class="result-card info">
+                        <h4 style="margin-top: 0; color: #2c3e50;">Общая оценка уверенности</h4>
+                        <p style="margin: 5px 0;">
+                            <strong>Общая уверенность:</strong>
+                            <span style="font-weight: bold; font-size: 1.2em; color: ${qualityColors[confidenceAnalysis.quality_assessment] || '#6c757d'}">
+                                ${(confidenceAnalysis.overall_confidence * 100).toFixed(1)}%
+                            </span>
+                        </p>
+                        <p style="margin: 5px 0;"><strong>Оценка качества:</strong> ${confidenceAnalysis.quality_assessment || 'Не определена'}</p>
+
+                        ${confidenceAnalysis.confidence_distribution ? `
+                            <div style="margin: 15px 0;">
+                                <p><strong>Распределение уверенности:</strong></p>
+                                <ul style="margin: 5px 0 0 20px;">
+                                    <li>Высокая (≥90%): ${confidenceAnalysis.confidence_distribution.high || 0}</li>
+                                    <li>Средняя (70-89%): ${confidenceAnalysis.confidence_distribution.medium || 0}</li>
+                                    <li>Низкая (<70%): ${confidenceAnalysis.confidence_distribution.low || 0}</li>
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                        ${confidenceAnalysis.recommendations && confidenceAnalysis.recommendations.length > 0 ? `
+                            <div style="margin: 15px 0;">
+                                <p><strong>Рекомендации:</strong></p>
+                                <ul style="margin: 5px 0 0 20px;">
+                                    ${confidenceAnalysis.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Остальные функции остаются без изменений...
+        async function loadCapabilities() {
+            const capabilitiesDiv = document.getElementById('capabilities');
+            try {
+                const response = await fetch('/api/reasoning/stats');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.reasoning_capabilities) {
+                        let html = '<ul style="color: #2c3e50;">';
+                        data.reasoning_capabilities.forEach(cap => {
+                            const displayName = cap.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                            html += `<li style="margin: 12px 0; padding: 10px; background: white; border-radius: 6px; border-left: 4px solid #3498db;">${displayName}</li>`;
+                        });
+                        html += '</ul>';
+                        capabilitiesDiv.innerHTML = html;
+                    } else {
+                        capabilitiesDiv.innerHTML = `<div class="result-card error"><p>Ошибка загрузки возможностей</p></div>`;
+                    }
+                } else {
+                    capabilitiesDiv.innerHTML = `<div class="result-card error"><p>Ошибка HTTP: ${response.status}</p></div>`;
+                }
+            } catch (error) {
+                capabilitiesDiv.innerHTML = `<div class="result-card error"><p>Ошибка соединения: ${error.message}</p></div>`;
+            }
+        }
+
+        async function runAnalysis(type) {
+            // Disable buttons and show loading
+            document.getElementById('transitiveBtn').disabled = true;
+            document.getElementById('completeBtn').disabled = true;
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').innerHTML = '';
+
+            try {
+                let url, title;
+                if (type === 'transitive') {
+                    url = '/api/reasoning/transitive';
+                    title = '🔁 Результаты транзитивного анализа';
+                } else {
+                    url = '/api/reasoning/analyze';
+                    title = '🎯 Результаты полного анализа';
+                }
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayResults(data, title, type);
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                document.getElementById('results').innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ Анализ не удался</h3>
+                        <p style="color: #2c3e50;">Ошибка: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                // Re-enable buttons and hide loading
+                document.getElementById('transitiveBtn').disabled = false;
+                document.getElementById('completeBtn').disabled = false;
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function displayResults(data, title, type) {
+            const resultsDiv = document.getElementById('results');
+
+            if (!data.success) {
+                resultsDiv.innerHTML = `
+                    <div class="result-card error">
+                        <h3>❌ ${title}</h3>
+                        <p style="color: #2c3e50;">Ошибка: ${data.error || 'Произошла неизвестная ошибка'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<h3 style="color: #2c3e50; margin-bottom: 20px;">${title}</h3>`;
+
+            if (type === 'transitive') {
+                // Transitive analysis results
+                const relations = data.found_relations || [];
+                const stats = data.application_stats || {};
+
+                html += `
+                    <div class="result-card success">
+                        <h4 style="color: #2c3e50; margin-top: 0;">📊 Сводка анализа</h4>
+                        <p style="color: #2c3e50;"><strong>🔗 Найдено связей:</strong> ${relations.length}</p>
+                        <p style="color: #2c3e50;"><strong>🔄 Применено:</strong> ${stats.added || 0}/${stats.total_considered || relations.length}</p>
+                    </div>
+                `;
+
+                if (relations.length > 0) {
+                    html += '<h4 style="color: #2c3e50; margin: 20px 0;">Транзитивные связи:</h4>';
+                    relations.forEach((rel, index) => {
+                        html += `
+                            <div class="result-card" style="background: white; color: #2c3e50; margin: 10px 0;">
+                                <p><strong>${rel.source || 'Неизвестно'}</strong>
+                                <span style="color: #7f8c8d;">→</span>
+                                <strong>${rel.target || 'Неизвестно'}</strong></p>
+                                <p style="font-size: 0.9em; color: #7f8c8d; margin: 8px 0;">
+                                    Тип: ${rel.type || 'транзитивная'} |
+                                    Уверенность: <strong style="color: #3498db;">${((rel.confidence || rel.weight || 0) * 100).toFixed(1)}%</strong>
+                                </p>
+                                ${rel.inferred_from ? `<p style="font-size: 0.8em; color: #95a5a6; margin: 8px 0;">Источник: ${rel.inferred_from.join(' → ')}</p>` : ''}
+                            </div>
+                        `;
+                    });
+                }
+
+            } else {
+                // Complete analysis results
+                const analysis = data.analysis_results || {};
+                const stats = data.application_stats || {};
+
+                // Calculate total relations
+                let totalRelations = 0;
+                for (const [key, value] of Object.entries(analysis)) {
+                    if (Array.isArray(value)) {
+                        totalRelations += value.length;
+                    }
+                }
+
+                html += `
+                    <div class="result-card success">
+                        <h4 style="color: #2c3e50; margin-top: 0;">📊 Сводка анализа</h4>
+                        <p style="color: #2c3e50;"><strong>📊 Всего найдено связей:</strong> ${totalRelations}</p>
+                        <p style="color: #2c3e50;"><strong>🔄 Применено:</strong> ${stats.added || 0}/${stats.total_considered || totalRelations}</p>
+                    </div>
+                `;
+
+                // Show each category
+                for (const [category, relations] of Object.entries(analysis)) {
+                    if (Array.isArray(relations) && relations.length > 0) {
+                        const displayName = category.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                        html += `<h4 style="color: #2c3e50; margin: 20px 0;">${displayName} (${relations.length}):</h4>`;
+
+                        relations.forEach(rel => {
+                            html += `
+                                <div class="result-card" style="background: white; color: #2c3e50; margin: 10px 0;">
+                                    <p><strong>${rel.source || 'Неизвестно'}</strong>
+                                    <span style="color: #7f8c8d;">→</span>
+                                    <strong>${rel.target || 'Неизвестно'}</strong></p>
+                                    <p style="font-size: 0.9em; color: #7f8c8d; margin: 8px 0;">
+                                        Тип: ${rel.type || category} |
+                                        Уверенность: <strong style="color: #3498db;">${((rel.confidence || rel.weight || 0) * 100).toFixed(1)}%</strong>
+                                    </p>
+                                    ${rel.inferred_from ? `<p style="font-size: 0.8em; color: #95a5a6; margin: 8px 0;">Источник: ${Array.isArray(rel.inferred_from) ? rel.inferred_from.join(' + ') : rel.inferred_from}</p>` : ''}
+                                </div>
+                            `;
+                        });
+                    }
+                }
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
