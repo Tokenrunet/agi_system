@@ -61,14 +61,14 @@ try:
     from utils.ml import create_enhanced_ml_analyzer
     HAS_ENHANCED_ML = True
 except ImportError as e:
-    print(f"⚠️ Enhanced ML analyzer not available: {e}")
+    logger.warning(f"⚠️ Enhanced ML analyzer not available: {e}")
     HAS_ENHANCED_ML = False
 
 try:
     from models.agi_core import AGICore
     HAS_AGI_CORE = True
 except ImportError as e:
-    print(f"⚠️ AGI Core not available: {e}")
+    logger.warning(f"⚠️ AGI Core not available: {e}")
     HAS_AGI_CORE = False
 
 try:
@@ -79,7 +79,7 @@ try:
     from utils.agi import AdvancedAGIController
     HAS_ADVANCED_COMPONENTS = True
 except ImportError as e:
-    print(f"⚠️ Advanced components not available: {e}")
+    logger.warning(f"⚠️ Advanced components not available: {e}")
     HAS_ADVANCED_COMPONENTS = False
 
 app = Flask(__name__,
@@ -87,24 +87,24 @@ app = Flask(__name__,
             static_folder=os.path.join(project_root, 'static'))
 CORS(app)
 # ===== ИНИЦИАЛИЗАЦИЯ КОМПОНЕНТОВ =====
-print("🔄 Инициализация компонентов системы...")
+logger.info("🔄 Инициализация компонентов системы...")
 # Инициализация графа знаний
 kg = FileKnowledgeGraph("data/knowledge_graph.json")
-print("✅ Knowledge Graph инициализирован")
+logger.info("✅ Knowledge Graph инициализирован")
 # Инициализация AutoLearner
 auto_learner = AutoLearner(f"http://localhost:{Config.API_PORT}")
 auto_learner.initialize_relationship_analyzer(kg)
-print("✅ AutoLearner инициализирован")
+logger.info("✅ AutoLearner инициализирован")
 # Инициализация Reasoning Engine
 reasoning_engine = ReasoningEngine(kg)
-print("✅ Reasoning Engine инициализирован")
+logger.info("✅ Reasoning Engine инициализирован")
 # Инициализация ML анализатора
 if HAS_ENHANCED_ML:
     try:
         ml_analyzer = create_enhanced_ml_analyzer('data/ml_classifier.pkl')
-        print("✅ Enhanced ML Analyzer инициализирован")
+        logger.info("✅ Enhanced ML Analyzer инициализирован")
     except Exception as e:
-        print(f"⚠️ Enhanced ML analyzer initialization failed: {e}")
+        logger.warning(f"⚠️ Enhanced ML analyzer initialization failed: {e}")
         ml_analyzer = None
 else:
     # Создаем базовый ML анализатор
@@ -114,17 +114,17 @@ else:
             self.ml_model = SimpleRelationClassifier()
             self.use_ml = True
     ml_analyzer = BasicMLAnalyzer()
-    print("✅ Basic ML Analyzer инициализирован")
+    logger.info("✅ Basic ML Analyzer инициализирован")
 # Инициализация гибридного анализатора (ПОСЛЕ инициализации всех компонентов)
 try:
     ml_classifier_to_use = ml_analyzer.ml_model if ml_analyzer and hasattr(ml_analyzer, 'ml_model') else None
     hybrid_analyzer = HybridAnalyzer(ml_classifier_to_use, reasoning_engine, kg)
-    print("✅ Hybrid Analyzer инициализирован")
+    logger.info("✅ Hybrid Analyzer инициализирован")
 except Exception as e:
-    print(f"⚠️ Hybrid analyzer initialization failed: {e}")
+    logger.warning(f"⚠️ Hybrid analyzer initialization failed: {e}")
     # Создаем без ML в случае ошибки
     hybrid_analyzer = HybridAnalyzer(None, reasoning_engine, kg)
-    print("✅ Hybrid Analyzer инициализирован (без ML)")
+    logger.info("✅ Hybrid Analyzer инициализирован (без ML)")
 # Инициализация продвинутых компонентов
 api_handler = None
 multi_modal_integrator = None
@@ -139,9 +139,9 @@ if HAS_ADVANCED_COMPONENTS:
         # ИСПРАВЛЕННЫЙ ИМПОРТ:
         from utils.self_improvement.enhanced_self_improvement_engine import EnhancedSelfImprovementEngine
         self_improvement_engine = EnhancedSelfImprovementEngine(kg, reasoning_engine, multi_modal_integrator)
-        print("✅ Advanced Phase 4-5 components initialized")
+        logger.info("✅ Advanced Phase 4-5 components initialized")
     except Exception as e:
-        print(f"⚠️ Error initializing advanced components: {e}")
+        logger.warning(f"⚠️ Error initializing advanced components: {e}")
 
 # Инициализация нового движка (после существующего reasoning_engine)
 enhanced_reasoning_engine = None
@@ -176,12 +176,12 @@ def initialize_agi_core():
                 multi_modal_integrator=multi_modal_integrator
             )
             app.agi_core = agi_core
-            print("✅ AGI Core initialized successfully (delayed)")
+            logger.info("✅ AGI Core initialized successfully (delayed)")
         else:
             app.agi_core = None
-            print("⚠️ AGI Core not available - missing components (delayed)")
+            logger.warning("⚠️ AGI Core not available - missing components (delayed)")
     except Exception as e:
-        print(f"⚠️ AGI Core initialization failed: {e}")
+        logger.warning(f"⚠️ AGI Core initialization failed: {e}")
         app.agi_core = None
 # ===== AUTONOMOUS EXECUTION INITIALIZATION =====
 try:
@@ -190,19 +190,19 @@ try:
         execution_manager = AutonomousExecutionManager(autonomous_planner)
         execution_manager.start_autonomous_execution()
         app.execution_manager = execution_manager
-        print("✅ Autonomous execution manager started")
+        logger.info("✅ Autonomous execution manager started")
     else:
-        print("⚠️ Autonomous planner not available, skipping execution manager")
+        logger.warning("⚠️ Autonomous planner not available, skipping execution manager")
 except Exception as e:
-    print(f"⚠️ Autonomous execution manager failed: {e}")
+    logger.warning(f"⚠️ Autonomous execution manager failed: {e}")
 # ===== SYSTEM MONITORING INITIALIZATION =====
 try:
     system_monitor = SystemMonitor()
     system_monitor.start_monitoring(interval=30)  # Каждые 30 секунд
     app.system_monitor = system_monitor
-    print("✅ System monitoring initialized")
+    logger.info("✅ System monitoring initialized")
 except Exception as e:
-    print(f"⚠️ System monitoring initialization failed: {e}")
+    logger.warning(f"⚠️ System monitoring initialization failed: {e}")
     app.system_monitor = None
 # ===== HEALTH CHECK INITIALIZATION =====
 try:
@@ -217,9 +217,9 @@ try:
     }
     health_checker = HealthCheck(health_components)
     app.health_checker = health_checker
-    print("✅ Health check system initialized")
+    logger.info("✅ Health check system initialized")
 except Exception as e:
-    print(f"⚠️ Health check initialization failed: {e}")
+    logger.warning(f"⚠️ Health check initialization failed: {e}")
     app.health_checker = None
 # ===== ADVANCED AGI CONTROLLER INITIALIZATION =====
 try:
@@ -234,12 +234,12 @@ try:
             api_handler=api_handler
         )
         app.agi_controller = agi_controller
-        print("✅ Advanced AGI Controller initialized successfully")
+        logger.info("✅ Advanced AGI Controller initialized successfully")
     else:
         app.agi_controller = None
-        print("⚠️ Advanced AGI Controller not available - missing components")
+        logger.warning("⚠️ Advanced AGI Controller not available - missing components")
 except Exception as e:
-    print(f"⚠️ Advanced AGI Controller initialization failed: {e}")
+    logger.warning(f"⚠️ Advanced AGI Controller initialization failed: {e}")
     app.agi_controller = None
 # ===== META-LEARNING ACCELERATOR INTEGRATION =====
 try:
@@ -248,9 +248,9 @@ try:
     # Устанавливаем системные компоненты для доступа
     set_system_components(system_monitor, kg, reasoning_engine)
     app.meta_learning_accelerator = meta_learning_accelerator
-    print("✅ Meta-Learning Accelerator initialized and integrated")
+    logger.info("✅ Meta-Learning Accelerator initialized and integrated")
 except Exception as e:
-    print(f"⚠️ Meta-Learning Accelerator initialization failed: {e}")
+    logger.warning(f"⚠️ Meta-Learning Accelerator initialization failed: {e}")
     meta_learning_accelerator = None
     app.meta_learning_accelerator = None
 # ===== EXTERNAL DATA PROCESSING INITIALIZATION =====
@@ -259,25 +259,25 @@ try:
     from utils.integration import create_external_monitor
     external_processor = create_external_data_processor(kg, reasoning_engine)
     if external_processor:
-        print("✅ External data processor initialized")
+        logger.info("✅ External data processor initialized")
         # Создаем монитор
         external_monitor = create_external_monitor(external_processor, kg)
         if external_monitor:
             # Запускаем мониторинг каждые 30 минут (1800 секунд)
             external_monitor.start_monitoring(interval_seconds=1800)
             app.external_monitor = external_monitor
-            print("✅ External data monitoring started")
+            logger.info("✅ External data monitoring started")
         else:
             app.external_monitor = None
-            print("⚠️ External monitor not available")
+            logger.warning("⚠️ External monitor not available")
     else:
         app.external_monitor = None
-        print("⚠️ External data processor not available")
+        logger.warning("⚠️ External data processor not available")
 except ImportError as e:
-    print(f"⚠️ External data components not available: {e}")
+    logger.warning(f"⚠️ External data components not available: {e}")
     app.external_monitor = None
 except Exception as e:
-    print(f"⚠️ External data initialization error: {e}")
+    logger.warning(f"⚠️ External data initialization error: {e}")
     app.external_monitor = None
 
 # ОСТАЛЬНОЙ КОД ОСТАЕТСЯ БЕЗ ИЗМЕНЕНИЙ...
